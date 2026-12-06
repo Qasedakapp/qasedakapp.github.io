@@ -183,9 +183,9 @@
 
         const padFilter = ambientContext.createBiquadFilter();
         padFilter.type = 'lowpass';
-        padFilter.frequency.value = 1500;
+        padFilter.frequency.value = 1050;
         const padGain = ambientContext.createGain();
-        padGain.gain.value = 0.075;
+        padGain.gain.value = 0.09;
         padFilter.connect(padGain);
         padGain.connect(ambientMaster);
         ambientVoices = [0,1,2].map((index) => {
@@ -252,7 +252,7 @@
       if (ambientContext.state === 'suspended') ambientContext.resume();
       const now = ambientContext.currentTime;
       ambientMaster.gain.cancelScheduledValues(now);
-      ambientMaster.gain.setTargetAtTime(0.34, now, 1.1);
+      ambientMaster.gain.setTargetAtTime(0.27, now, 1.4);
       updateAmbientButton();
     } catch (error) {
       console.warn('Ambient music could not start:', error);
