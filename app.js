@@ -196,66 +196,54 @@
           return oscillator;
         });
 
-        const beatSeconds = 60 / 92;
+        // Slow, intimate midnight-lounge groove: warm minor chords, rounded sub-bass and a soft heartbeat.
+        const beatSeconds = 60 / 74;
         let beat = 0;
         const chords = [
-          [110.00, 164.81, 220.00],
-          [98.00, 146.83, 196.00],
-          [130.81, 164.81, 196.00],
-          [87.31, 130.81, 174.61]
+          [73.42, 110.00, 146.83],   // Dm colour
+          [58.27, 87.31, 130.81],    // Bbmaj7 colour
+          [87.31, 130.81, 174.61],   // Fmaj7 colour
+          [55.00, 82.41, 138.59]     // A7 colour
         ];
         const playKick = (time) => {
           const osc = ambientContext.createOscillator();
           const gain = ambientContext.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(115, time);
-          osc.frequency.exponentialRampToValueAtTime(43, time + 0.14);
-          gain.gain.setValueAtTime(0.0001, time);
-          gain.gain.exponentialRampToValueAtTime(0.22, time + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.20);
-          osc.connect(gain); gain.connect(ambientMaster);
-          osc.start(time); osc.stop(time + 0.23);
-        };
-        const playNoise = (time, duration, level, highpass) => {
-          const length = Math.floor(ambientContext.sampleRate * duration);
-          const buffer = ambientContext.createBuffer(1, length, ambientContext.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
-          const source = ambientContext.createBufferSource();
           const filter = ambientContext.createBiquadFilter();
-          const gain = ambientContext.createGain();
-          source.buffer = buffer;
-          filter.type = 'highpass';
-          filter.frequency.value = highpass;
-          gain.gain.setValueAtTime(level, time);
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-          source.connect(filter); filter.connect(gain); gain.connect(ambientMaster);
-          source.start(time); source.stop(time + duration);
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(78, time);
+          osc.frequency.exponentialRampToValueAtTime(38, time + 0.22);
+          filter.type = 'lowpass';
+          filter.frequency.value = 115;
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.exponentialRampToValueAtTime(0.15, time + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.34);
+          osc.connect(filter); filter.connect(gain); gain.connect(ambientMaster);
+          osc.start(time); osc.stop(time + 0.36);
         };
         const playBass = (time, frequency) => {
           const osc = ambientContext.createOscillator();
+          const filter = ambientContext.createBiquadFilter();
           const gain = ambientContext.createGain();
-          osc.type = 'triangle';
+          osc.type = 'sine';
           osc.frequency.setValueAtTime(frequency / 2, time);
+          filter.type = 'lowpass';
+          filter.frequency.value = 180;
           gain.gain.setValueAtTime(0.0001, time);
-          gain.gain.exponentialRampToValueAtTime(0.085, time + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.38);
-          osc.connect(gain); gain.connect(ambientMaster);
-          osc.start(time); osc.stop(time + 0.32);
+          gain.gain.exponentialRampToValueAtTime(0.105, time + 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.62);
+          osc.connect(filter); filter.connect(gain); gain.connect(ambientMaster);
+          osc.start(time); osc.stop(time + 0.66);
         };
         const tick = () => {
           if (!ambientContext || ambientMuted || ambientMode !== 'instrumental') return;
           const now = ambientContext.currentTime + 0.015;
-          const chord = chords[Math.floor(beat / 4) % chords.length];
-          if (beat % 4 === 0) {
-            ambientVoices.forEach((voice, index) => voice.frequency.setTargetAtTime(chord[index], now, 0.35));
+          const chord = chords[Math.floor(beat / 8) % chords.length];
+          if (beat % 8 === 0) {
+            ambientVoices.forEach((voice, index) => voice.frequency.setTargetAtTime(chord[index], now, 0.8));
           }
+          // A restrained heartbeat pulse; no bright clicks, shakers or busy percussion.
           if (beat % 2 === 0) playKick(now);
-          // Soft, syncopated lounge percussion: warm backbeat, brushed shaker and gentle rim accents.
-          if (beat % 4 === 2) playNoise(now, 0.13, 0.042, 1800);
-          if (beat % 4 === 1 || beat % 4 === 3) playNoise(now, 0.045, 0.012, 7200);
           if (beat % 4 === 0 || beat % 4 === 3) playBass(now, chord[0]);
-          if (beat % 4 === 2) playNoise(now, 0.055, 0.018, 4200);
           beat++;
         };
         tick();
