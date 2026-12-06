@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#17251f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="description" content="قاصدک؛ هر پیام، یک امکان تازه.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; connect-src 'self' https://fra.cloud.appwrite.io wss://fra.cloud.appwrite.io https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob: https://fra.cloud.appwrite.io; media-src 'self' blob: https://fra.cloud.appwrite.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=20261206-41">
+  <title>قاصدک | Dandelion</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="قاصدک">✳ <span>قاصدک</span></a>
+    <div class="top-actions"><button id="accountButton" class="language" type="button">حساب کاربری</button><button id="languageButton" class="language" type="button" aria-label="Change language">فارسی / EN</button></div>
+  </header>
+  <div id="ambientMusicControls" class="ambient-music-controls" aria-label="Music settings"><div class="ambient-mode-switch"><button id="ambientModeInstrumental" class="ambient-mode-button" type="button" aria-pressed="true">🎼 بی‌کلام</button><button id="ambientModeVocal" class="ambient-mode-button" type="button" aria-pressed="false">🎤 باکلام</button></div><button id="ambientMusicToggle" class="ambient-music-toggle" type="button" aria-pressed="true">🔇 میوت</button></div>
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <p class="eyebrow" data-fa="جهانی از پیام‌های نادیده" data-en="A world of unseen messages">جهانی از پیام‌های نادیده</p>
+        <h1 data-fa="هر قاصدک، یک احتمال" data-en="Every dandelion, a possibility">هر قاصدک، یک احتمال</h1>
+        <p class="intro" data-fa="پیامت را به دست باد بسپار؛ شاید در جایی دور، کسی منتظرش باشد." data-en="Set your message free. Somewhere, someone may be waiting for it.">پیامت را به دست باد بسپار؛ شاید در جایی دور، کسی منتظرش باشد.</p>
+        <div class="dandelion" aria-hidden="true">✺</div>
+        <p class="quote" data-fa="بعضی چیزها ارزش انتظار کشیدن دارند." data-en="Some things are worth waiting for.">بعضی چیزها ارزش انتظار کشیدن دارند.</p>
+      </div>
+      <div class="stats"><div><strong id="seedCount">3</strong><span data-fa="قاصدک‌های تو" data-en="Your dandelions">قاصدک‌های تو</span></div><div><strong>∞</strong><span data-fa="احتمال‌ها" data-en="Possibilities">احتمال‌ها</span></div></div>
+      <button class="primary" data-go="world" data-fa="رفتن به جهان" data-en="Explore the world">رفتن به جهان</button>
+      <button class="secondary" data-go="wheel" data-fa="گردونه‌های قاصدک" data-en="Qasedak wheels">گردونه‌های قاصدک</button>
+    </section>
+    <section id="worldView" class="view">
+      <p class="eyebrow" data-fa="گوشه‌ای برای رشد" data-en="A place to grow">گوشه‌ای برای رشد</p>
+      <h2 data-fa="مزرعهٔ قاصدک" data-en="Qasedak Farm">مزرعهٔ قاصدک</h2>
+      <div class="account-status"><strong data-fa="به‌زودی فعال می‌شه 😍" data-en="Coming soon 😍">به‌زودی فعال می‌شه 😍</strong><p data-fa="قراره خودتون قاصدک بکارین و برداشت کنین! 🌱" data-en="You’ll get to plant your own dandelions and harvest them! 🌱">قراره خودتون قاصدک بکارین و برداشت کنین! 🌱</p></div>
+    </section>
+    <section id="accountView" class="view">
+      <p class="eyebrow" data-fa="ورود به جهان قاصدک" data-en="Enter the Qasedak world">ورود به جهان قاصدک</p>
+      <h2 data-fa="حساب قاصدک" data-en="Your Qasedak account">حساب قاصدک</h2>
+      <div id="accountStatus" class="account-status">برای ارسال و دریافت پیام وارد شو یا حساب بساز.</div>
+      <section id="profileEditPanel" class="bio-panel hidden">
+        <h3 data-fa="ویرایش اطلاعات پروفایل" data-en="Edit profile information">ویرایش اطلاعات پروفایل</h3>
+        <label for="profileDisplayName" data-fa="نام نمایشی" data-en="Display name">نام نمایشی</label><input id="profileDisplayName" maxlength="80">
+        <label for="profileUsername" data-fa="نام کاربری" data-en="Username">نام کاربری</label><input id="profileUsername" maxlength="30" autocomplete="username">
+        <label for="profileBirthDate" data-fa="تاریخ تولد" data-en="Date of birth">تاریخ تولد</label><input id="profileBirthDate" type="date" min="1900-01-01">
+        <p class="muted" data-fa="توجه: تاریخ تولد پس از ثبت، به‌هیچ‌وجه قابل تغییر نیست؛ زیرا مبنای محاسبه سن و تخصیص هدیه تولد شماست." data-en="Important: Your date of birth cannot be changed after submission; it determines your age and birthday gifts.">توجه: تاریخ تولد پس از ثبت، به‌هیچ‌وجه قابل تغییر نیست؛ زیرا مبنای محاسبه سن و تخصیص هدیه تولد شماست.</p>
+        <label for="profileAge" data-fa="سن محاسبه‌شده" data-en="Calculated age">سن محاسبه‌شده</label><input id="profileAge" type="number" min="18" max="120" readonly>
+        <label for="profileGender" data-fa="جنسیت" data-en="Gender">جنسیت</label><select id="profileGender" class="form-select"><option value="woman">زن / Woman</option><option value="man">مرد / Man</option></select>
+        <label for="profileInterest" data-fa="جنسیت موردعلاقه" data-en="Interested in">جنسیت موردعلاقه</label><select id="profileInterest" class="form-select"><option value="woman">زن / Women</option><option value="man">مرد / Men</option><option value="both">هر دو / Both</option></select>
+        <h3 data-fa="بیوگرافی من" data-en="My biography">بیوگرافی من</h3>
+        <p class="muted" data-fa="خودت را با کلمات خودت توصیف کن؛ از شخصیت، علایق و سلیقه‌هایت بنویس." data-en="Describe yourself in your own words: your personality, interests and tastes.">خودت را با کلمات خودت توصیف کن؛ از شخصیت، علایق و سلیقه‌هایت بنویس.</p>
+        <label for="bioInput" data-fa="زندگی از نگاه من" data-en="Life through my eyes">زندگی از نگاه من</label>
+        <textarea id="bioInput" maxlength="3000" rows="6" placeholder="از خودت، چیزهایی که دوست داری و دنیایی که در آن زندگی می‌کنی بنویس..."></textarea>
+        <div class="counter"><span id="bioWordCount">0</span>/200 <span data-fa="کلمه" data-en="words">کلمه</span></div>
+        <p id="bioNotice" class="notice" role="status"></p>
+        <button id="saveProfileButton" class="secondary" type="button" data-fa="ذخیره اطلاعات پروفایل" data-en="Save profile">ذخیره اطلاعات پروفایل</button><p id="profileNotice" class="notice" role="status"></p>
+      </section>
+      <div id="authForms">
+        <section id="loginPanel">
+          <h3 data-fa="ورود به حساب" data-en="Sign in">ورود به حساب</h3>
+          <label for="loginUsernameInput" data-fa="نام کاربری" data-en="Username">نام کاربری</label>
+          <input id="loginUsernameInput" maxlength="30" autocomplete="username" placeholder="مثلاً dandelion_7">
+          <label for="loginPasswordInput" data-fa="گذرواژه" data-en="Password">گذرواژه</label>
+          <input id="loginPasswordInput" type="password" autocomplete="current-password" placeholder="••••••••">
+          <button id="loginButton" class="primary" type="button" data-fa="ورود" data-en="Sign in">ورود</button>
+          <button id="showEmailLoginButton" class="text-button" type="button" data-fa="ورود با ایمیل" data-en="Sign in with email">ورود با ایمیل</button>
+          <section id="emailLoginPanel" class="bio-panel hidden">
+            <label for="emailLoginInput" data-fa="ایمیل ثبت‌شده" data-en="Registered email">ایمیل ثبت‌شده</label>
+            <input id="emailLoginInput" type="email" autocomplete="email" placeholder="you@example.com">
+            <label for="emailLoginPasswordInput" data-fa="گذرواژه" data-en="Password">گذرواژه</label>
+            <input id="emailLoginPasswordInput" type="password" autocomplete="current-password" placeholder="••••••••">
+            <button id="emailLoginButton" class="secondary" type="button" data-fa="ورود با ایمیل" data-en="Sign in with email">ورود با ایمیل</button>
+          </section>
+          <button id="showSignupButton" class="text-button" type="button" data-fa="حساب جدید می‌خواهی؟ ثبت‌نام کن" data-en="New here? Create an account">حساب جدید می‌خواهی؟ ثبت‌نام کن</button>
+          <p id="loginNotice" class="notice" role="status" aria-live="polite"></p>
+        </section>
+        <section id="signupPanel" class="hidden">
+          <h3 data-fa="ساخت حساب تازه" data-en="Create a new account">ساخت حساب تازه</h3>
+          <input id="signupWebsite" name="website" type="text" class="honeypot" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <label for="displayName" data-fa="نام نمایشی" data-en="Display name">نام نمایشی</label><input id="displayName" maxlength="80" autocomplete="name" placeholder="نامی که دیگران می‌بینند">
+          <label for="username" data-fa="نام کاربری یکتا" data-en="Unique username">نام کاربری یکتا</label><input id="username" maxlength="30" autocomplete="username" placeholder="مثلاً dandelion_7">
+          <label for="birthDateInput" data-fa="تاریخ تولد" data-en="Date of birth">تاریخ تولد</label><input id="birthDateInput" type="date" min="1900-01-01" required>
+          <p class="muted" data-fa="توجه: تاریخ تولد پس از ثبت، به‌هیچ‌وجه قابل تغییر نیست؛ زیرا مبنای محاسبه سن و تخصیص هدیه تولد شماست." data-en="Important: Your date of birth cannot be changed after submission; it determines your age and birthday gifts.">توجه: تاریخ تولد پس از ثبت، به‌هیچ‌وجه قابل تغییر نیست؛ زیرا مبنای محاسبه سن و تخصیص هدیه تولد شماست.</p>
+          <label class="adult-declaration"><input id="adultDeclaration" type="checkbox" required><span data-fa="تأیید می‌کنم ۱۸ سال یا بیشتر دارم و تاریخ تولدم درست است." data-en="I confirm that I am 18 or older and my date of birth is accurate.">تأیید می‌کنم ۱۸ سال یا بیشتر دارم و تاریخ تولدم درست است.</span></label>
+          <p class="muted" data-fa="این تأیید بر اساس اظهار خودت است و احراز هویت رسمی سن محسوب نمی‌شود." data-en="This is a self-declaration, not formal identity-based age verification.">این تأیید بر اساس اظهار خودت است و احراز هویت رسمی سن محسوب نمی‌شود.</p>
+          <label for="genderInput" data-fa="جنسیت" data-en="Gender">جنسیت</label><select id="genderInput" class="form-select"><option value="">انتخاب کن / Select</option><option value="woman">زن / Woman</option><option value="man">مرد / Man</option></select>
+          <label for="interestInput" data-fa="جنسیت موردعلاقه" data-en="Interested in">جنسیت موردعلاقه</label><select id="interestInput" class="form-select"><option value="">انتخاب کن / Select</option><option value="woman">زن / Women</option><option value="man">مرد / Men</option><option value="both">هر دو / Both</option></select>
+          <label for="emailInput" data-fa="ایمیل (خصوصی؛ برای تأیید و بازیابی)" data-en="Email (private; verification and recovery)">ایمیل (خصوصی؛ برای تأیید و بازیابی)</label><input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com">
+          <label for="passwordInput" data-fa="گذرواژه (حداقل ۱۲ نویسه)" data-en="Password (at least 12 characters)">گذرواژه (حداقل ۱۲ نویسه)</label><input id="passwordInput" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="••••••••">
+          <div id="signupTurnstile" class="turnstile-widget" aria-label="Cloudflare bot verification"></div>
+          <p class="muted turnstile-note" data-fa="برای محافظت از قاصدک، پیش از ساخت حساب تأیید کن که ربات نیستی." data-en="To help protect Qasedak, complete this bot check before creating an account.">برای محافظت از قاصدک، پیش از ساخت حساب تأیید کن که ربات نیستی.</p>
+          <button id="signupButton" class="primary" type="button" data-fa="ساخت حساب" data-en="Create account">ساخت حساب</button>
+          <button id="showLoginButton" class="text-button" type="button" data-fa="قبلاً حساب ساخته‌ای؟ ورود" data-en="Already have an account? Sign in">قبلاً حساب ساخته‌ای؟ ورود</button>
+        </section>
+      </div>
+      <button id="verifyButton" class="secondary hidden" data-fa="ارسال دوبارهٔ ایمیل تأیید" data-en="Resend verification email">ارسال دوبارهٔ ایمیل تأیید</button><button id="logoutButton" class="secondary hidden" data-fa="خروج از حساب" data-en="Sign out">خروج از حساب</button>
+      <p id="authNotice" class="notice" role="status"></p>
+    </section>
+    <section id="profileView" class="view">
+      <p class="eyebrow" data-fa="گوشهٔ شخصی تو" data-en="Your personal corner">گوشهٔ شخصی تو</p>
+      <h2 data-fa="پروفایل من" data-en="My profile">پروفایل من</h2>
+      <div class="profile-dashboard">
+        <article class="profile-summary-card">
+          <div class="profile-avatar-wrap"><div class="profile-summary-avatar" aria-hidden="true"><span id="profileAvatarFallback">✳</span><img id="profileAvatarImage" class="profile-avatar-image hidden" alt=""></div><button id="profileAvatarButton" class="profile-avatar-button" type="button" data-fa="تغییر عکس" data-en="Change photo">تغییر عکس</button><input id="profileAvatarInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"></div>
+          <div class="profile-summary-copy">
+            <h3 id="profileHubName">مهمان قاصدک</h3>
+            <p id="profileHubUsername" class="muted">@username</p>
+            <p id="profileHubBio" class="profile-bio-preview" data-fa="هنوز بیوگرافی‌ای ننوشته‌ای." data-en="You haven't written a biography yet.">هنوز بیوگرافی‌ای ننوشته‌ای.</p>
+          </div>
+        </article>
+        <div class="profile-card-grid">
+          <button class="profile-menu-card" id="profileEditShortcut" type="button">
+            <span class="profile-menu-icon">✎</span><strong data-fa="ویرایش پروفایل" data-en="Edit profile">ویرایش پروفایل</strong>
+            <small data-fa="نام، مشخصات و بیوگرافی" data-en="Name, details and biography">نام، مشخصات و بیوگرافی</small>
+          </button>
+          <button class="profile-menu-card" id="profileCollectionShortcut" type="button"><span class="profile-menu-icon">✧</span><strong data-fa="کلکسیون من" data-en="My collection">کلکسیون من</strong><small data-fa="آواتارها، قاب‌ها و پس‌زمینه‌ها" data-en="Avatars, frames and backgrounds">آواتارها، قاب‌ها و پس‌زمینه‌ها</small></button>
+          <button class="profile-menu-card" id="profileBackgroundShortcut" type="button">
+            <span class="profile-menu-icon">✧</span><strong data-fa="پس‌زمینه پروفایل" data-en="Profile background">پس‌زمینه پروفایل</strong>
+            <small data-fa="انتخاب حال‌وهوای گوشه شخصی تو" data-en="Choose the mood of your personal corner">انتخاب حال‌وهوای گوشه شخصی تو</small>
+          </button>
+          <button class="profile-menu-card" id="profileWalletShortcut" type="button">
+            <span class="profile-menu-icon">✧</span><strong data-fa="کیف پول قاصدک" data-en="Dandelion wallet">کیف پول قاصدک</strong>
+            <small><span data-fa="موجودی فعلی:" data-en="Current balance:">موجودی فعلی:</span> <b id="profileHubBalance">—</b></small>
+          </button>
+          <button class="profile-menu-card" id="profileBadgesShortcut" type="button">
+            <span class="profile-menu-icon">◇</span><strong data-fa="نشان‌ها و افتخارات" data-en="Badges and achievements">نشان‌ها و افتخارات</strong>
+            <small><span data-fa="نشان‌های دریافت‌شده:" data-en="Badges earned:">نشان‌های دریافت‌شده:</span> <b id="profileHubBadges">۰</b></small>
+          </button>
+          <button class="profile-menu-card" id="profilePrivacyShortcut" type="button">
+            <span class="profile-menu-icon">⌑</span><strong data-fa="حریم خصوصی" data-en="Privacy">حریم خصوصی</strong>
+            <small data-fa="انتخاب اطلاعاتی که دیگران از تو می‌بینند" data-en="Choose what others can see about you">انتخاب اطلاعاتی که دیگران از تو می‌بینند</small>
+          </button>
+          <button class="profile-menu-card" id="profileSettingsShortcut" type="button">
+            <span class="profile-menu-icon">⚙</span><strong data-fa="تنظیمات حساب" data-en="Account settings">تنظیمات حساب</strong>
+            <small data-fa="زبان، امنیت و خروج از حساب" data-en="Language, security and sign out">زبان، امنیت و خروج از حساب</small>
+          </button>
+        </div>
+        <section id="walletPanel" class="wallet-panel hidden" aria-labelledby="walletPanelTitle">
+          <div class="wallet-panel-heading">
+            <h3 id="walletPanelTitle" data-fa="کیف پول قاصدک" data-en="Dandelion wallet">کیف پول قاصدک</h3>
+            <button id="walletCloseButton" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button>
+          </div>
+          <div class="wallet-balance-grid">
+            <div><span data-fa="موجودی قابل استفاده" data-en="Available balance">موجودی قابل استفاده</span><strong id="walletAvailableBalance">—</strong></div>
+            <div><span data-fa="قاصدک‌های در مسیر" data-en="Dandelions in flight">قاصدک‌های در مسیر</span><strong id="walletTravelingBalance">—</strong></div>
+          </div>
+          <p class="wallet-note" data-fa="قاصدک، اعتبار داخلی جهان قاصدک است و رمزارز نیست. در نسخه فعلی، شارژ و کسب قاصدک هنوز فعال نشده؛ موجودی آغازین حساب‌های آزمایشی ۳ قاصدک است." data-en="Dandelions are in-app credits, not cryptocurrency. Top-ups and earning are not available yet; beta accounts start with 3 dandelions.">قاصدک، اعتبار داخلی جهان قاصدک است و رمزارز نیست. در نسخه فعلی، شارژ و کسب قاصدک هنوز فعال نشده؛ موجودی آغازین حساب‌های آزمایشی ۳ قاصدک است.</p>
+        </section>
+        <section id="profileCollectionPanel" class="profile-collection-panel hidden" aria-labelledby="profileCollectionTitle">
+          <div class="profile-badges-heading"><h3 id="profileCollectionTitle" data-fa="کلکسیون من" data-en="My collection">کلکسیون من</h3><button id="profileCollectionClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button></div>
+          <p class="wallet-note" data-fa="اینجا خانهٔ آیتم‌های شخصی توست؛ آواتارها، قاب‌ها و منظره‌هایی که در جهان قاصدک کشف می‌کنی." data-en="This is home to your personal items: avatars, frames and scenes discovered throughout Qasedak.">اینجا خانهٔ آیتم‌های شخصی توست؛ آواتارها، قاب‌ها و منظره‌هایی که در جهان قاصدک کشف می‌کنی.</p>
+          <div class="collection-tabs" role="group" aria-label="Collection categories">
+            <button type="button" class="collection-tab selected" data-collection-filter="all" data-fa="همه" data-en="All">همه</button>
+            <button type="button" class="collection-tab" data-collection-filter="avatar" data-fa="آواتارها" data-en="Avatars">آواتارها</button>
+            <button type="button" class="collection-tab" data-collection-filter="frame" data-fa="قاب‌ها" data-en="Frames">قاب‌ها</button>
+            <button type="button" class="collection-tab" data-collection-filter="background" data-fa="پس‌زمینه‌ها" data-en="Backgrounds">پس‌زمینه‌ها</button>
+          </div>
+          <div class="collection-preview-note"><strong data-fa="پیش‌نمایش کاتالوگ" data-en="Catalog preview">پیش‌نمایش کاتالوگ</strong><span data-fa="آواتارها و قاب‌ها فعلاً پیش‌نمایش کاتالوگ‌اند؛ شش پس‌زمینه پایه در موجودی امن تو ثبت می‌شوند و از همین‌جا قابل تجهیزند." data-en="Avatars and frames are catalog previews for now; your six starter backgrounds are stored in secure inventory and can be equipped here.">پس‌زمینه‌های پایه، آواتار نخستین و قاب حلقهٔ سپیده در موجودی امن ثبت می‌شوند؛ طرح‌های ویژهٔ دیگر فعلاً پیش‌نمایش‌اند.</span></div>
+          <div id="collectionCatalog" class="collection-grid">
+            <article class="collection-item" data-collection-type="avatar" data-inventory-item="avatar:meadow"><div class="collection-art collection-art-avatar">❀</div><strong data-fa="شکوفهٔ چمنزار" data-en="Meadow Blossom">شکوفهٔ چمنزار</strong><small data-fa="جایزهٔ گردونهٔ روزانه" data-en="Daily wheel reward">جایزهٔ گردونهٔ روزانه</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="avatar:meadow" data-fa="تجهیز" data-en="Equip" hidden>تجهیز</button></article>
+            <article class="collection-item" data-collection-type="avatar" data-inventory-item="avatar:starter"><div class="collection-art collection-art-avatar">✳</div><strong data-fa="قاصدک نخستین" data-en="First Dandelion">قاصدک نخستین</strong><small data-fa="آواتار پایه" data-en="Starter avatar">آواتار پایه</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="avatar:starter" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="avatar"><div class="collection-art collection-art-fox">♧</div><strong data-fa="روباه جنگل" data-en="Forest Fox">روباه جنگل</strong><small data-fa="اکتشاف جنگل رازها" data-en="Mystic forest discovery">اکتشاف جنگل رازها</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span></article>
+            <article class="collection-item" data-collection-type="avatar"><div class="collection-art collection-art-owl">◉</div><strong data-fa="نگهبان دانایی" data-en="Keeper of Wisdom">نگهبان دانایی</strong><small data-fa="درخت ممنوعه" data-en="Forbidden Tree">درخت ممنوعه</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span></article>
+            <article class="collection-item" data-collection-type="frame" data-inventory-item="frame:dawn"><div class="collection-art collection-art-frame">◇</div><strong data-fa="حلقهٔ سپیده" data-en="Dawn Ring">حلقهٔ سپیده</strong><small data-fa="قاب روشنایی" data-en="Radiant frame">قاب روشنایی</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="frame:dawn" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="frame" data-inventory-item="frame:ancient"><div class="collection-art collection-art-ancient">✥</div><strong data-fa="نشان باستان" data-en="Ancient Crest">نشان باستان</strong><small data-fa="پاداش نخستین پیوند" data-en="First connection reward">پاداش نخستین پیوند</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="frame:ancient" data-fa="تجهیز" data-en="Equip" hidden>تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:petals"><div class="collection-art collection-art-frame">❀</div><strong data-fa="شکوفه‌ها" data-en="Petals">شکوفه‌ها</strong><small data-fa="جایزهٔ گردونهٔ روزانه" data-en="Daily wheel reward">جایزهٔ گردونهٔ روزانه</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:petals" data-fa="تجهیز" data-en="Equip" hidden>تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:moon"><div class="collection-art collection-art-moon">☾</div><strong data-fa="ماه نقره‌ای" data-en="Silver Moon">ماه نقره‌ای</strong><small data-fa="پس‌زمینهٔ آرام" data-en="Serene background">Serene background</small><span class="collection-item-state" data-fa="در کلکسیون تو" data-en="Owned">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:moon" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background"><div class="collection-art collection-art-castle">⌂</div><strong data-fa="قلعهٔ سایه‌ها" data-en="Castle of Shadows">قلعهٔ سایه‌ها</strong><small data-fa="قلمرو تاریکی" data-en="Realm of darkness">قلمرو تاریکی</small><span class="collection-item-state locked" data-fa="قفل‌شده" data-en="Locked">قفل‌شده</span></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:aurora"><div class="collection-art collection-art-frame">✧</div><strong data-fa="شفق خیال" data-en="Dream Aurora">شفق خیال</strong><small data-fa="پس‌زمینهٔ شفق" data-en="Aurora background">پس‌زمینهٔ شفق</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:aurora" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:forest"><div class="collection-art collection-art-fox">♧</div><strong data-fa="جنگل رازها" data-en="Mystic Forest">جنگل رازها</strong><small data-fa="پس‌زمینهٔ جنگلی" data-en="Forest background">پس‌زمینهٔ جنگلی</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:forest" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:nebula"><div class="collection-art collection-art-owl">✺</div><strong data-fa="سحابی بنفش" data-en="Violet Nebula">سحابی بنفش</strong><small data-fa="پس‌زمینهٔ کیهانی" data-en="Cosmic background">پس‌زمینهٔ کیهانی</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:nebula" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:dawn"><div class="collection-art collection-art-ancient">☼</div><strong data-fa="سپیده‌دم" data-en="First Light">سپیده‌دم</strong><small data-fa="پس‌زمینهٔ روشنایی" data-en="First light background">پس‌زمینهٔ روشنایی</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:dawn" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+            <article class="collection-item" data-collection-type="background" data-inventory-item="background:ocean"><div class="collection-art collection-art-castle">≈</div><strong data-fa="اقیانوس آرام" data-en="Quiet Ocean">اقیانوس آرام</strong><small data-fa="پس‌زمینهٔ اقیانوسی" data-en="Ocean background">پس‌زمینهٔ اقیانوسی</small><span class="collection-item-state">در کلکسیون تو</span><button type="button" class="collection-equip-button" data-collection-equip="true" data-inventory-item="background:ocean" data-fa="تجهیز" data-en="Equip">تجهیز</button></article>
+          </div>
+          <section class="collection-mission-card" aria-labelledby="missionsComingSoonTitle"><div><h3 id="missionsComingSoonTitle" data-fa="مأموریت‌ها" data-en="Missions">مأموریت‌ها</h3><p data-fa="این قسمت سورپرایز مدیریت قاصدک واسه کاربرهاست؛ فعلاً بهتره چیزی درباره‌ش ندونین! 😌❤️" data-en="This section is a surprise from the Qasedak team for our users. For now, it’s better if you don’t know anything about it! 😌❤️">این قسمت سورپرایز مدیریت قاصدک واسه کاربرهاست؛ فعلاً بهتره چیزی درباره‌ش ندونین! 😌❤️</p><span class="collection-item-state locked" data-fa="به‌زودی" data-en="Coming soon">به‌زودی</span></div></section><p id="collectionInventoryNotice" class="notice" role="status"></p>
+        </section>
+        <section id="profileBackgroundPanel" class="profile-background-panel hidden" aria-labelledby="profileBackgroundTitle">
+          <div class="profile-badges-heading"><h3 id="profileBackgroundTitle" data-fa="پس‌زمینه پروفایل" data-en="Profile background">پس‌زمینه پروفایل</h3><button id="profileBackgroundClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button></div>
+          <p class="wallet-note" data-fa="یک منظره برای پروفایلت انتخاب کن. انتخابت در پروفایل تو و نمایه‌ای که دوستانت می‌بینند نمایش داده می‌شود." data-en="Choose a scene for your profile. It appears on your profile and in the profile view your connections see.">یک منظره برای پروفایلت انتخاب کن. انتخابت در پروفایل تو و نمایه‌ای که دوستانت می‌بینند نمایش داده می‌شود.</p>
+          <section class="profile-background-tier" aria-labelledby="backgroundBasicTitle">
+            <div class="profile-background-tier-heading"><div><h4 id="backgroundBasicTitle" data-fa="پس‌زمینه‌های معمولی" data-en="Standard backgrounds">پس‌زمینه‌های معمولی</h4><p data-fa="۶ طرح رایگان برای انتخاب حال‌وهوای پروفایلت" data-en="6 free scenes to personalize your profile">۶ طرح رایگان برای انتخاب حال‌وهوای پروفایلت</p></div><span class="background-tier-tag standard" data-fa="رایگان" data-en="Free">رایگان</span></div>
+            <div class="profile-background-grid">
+              <button type="button" class="profile-background-choice bg-petals" data-profile-bg="petals"><span data-fa="شکوفه‌ها" data-en="Petals">شکوفه‌ها</span></button>
+              <button type="button" class="profile-background-choice bg-aurora" data-profile-bg="aurora"><span data-fa="شفق خیال" data-en="Dream aurora">شفق خیال</span></button>
+              <button type="button" class="profile-background-choice bg-moon" data-profile-bg="moon"><span data-fa="ماه نقره‌ای" data-en="Silver moon">ماه نقره‌ای</span></button>
+              <button type="button" class="profile-background-choice bg-forest" data-profile-bg="forest"><span data-fa="جنگل رازها" data-en="Mystic forest">جنگل رازها</span></button>
+              <button type="button" class="profile-background-choice bg-nebula" data-profile-bg="nebula"><span data-fa="سحابی بنفش" data-en="Violet nebula">سحابی بنفش</span></button>
+              <button type="button" class="profile-background-choice bg-dawn" data-profile-bg="dawn"><span data-fa="سپیده‌دم" data-en="First light">سپیده‌دم</span></button>
+              <button type="button" class="profile-background-choice bg-ocean" data-profile-bg="ocean"><span data-fa="اقیانوس آرام" data-en="Quiet ocean">اقیانوس آرام</span></button>
+            </div>
+          </section>
+          <section class="profile-background-tier premium-tier" aria-labelledby="backgroundPremiumTitle">
+            <div class="profile-background-tier-heading"><div><h4 id="backgroundPremiumTitle" data-fa="پس‌زمینه‌های حرفه‌ای" data-en="Premium backgrounds">پس‌زمینه‌های حرفه‌ای</h4><p data-fa="مجموعه‌های ویژه با طراحی سینمایی؛ در مراحل بعدی قابل آزادسازی خواهند بود." data-en="Special cinematic collections; unlocks will arrive in a later release.">مجموعه‌های ویژه با طراحی سینمایی؛ در مراحل بعدی قابل آزادسازی خواهند بود.</p></div><span class="background-tier-tag premium" data-fa="ویژه" data-en="Premium">ویژه</span></div>
+            <div class="profile-background-grid premium-background-grid">
+              <div class="profile-background-choice premium-preview pro-gallery" aria-disabled="true"><span data-fa="عکس دلخواه از گالری" data-en="Your photo gallery">عکس دلخواه از گالری</span><small data-fa="بارگذاری عکس شخصی برای پس‌زمینه" data-en="Upload a personal background photo">بارگذاری عکس شخصی برای پس‌زمینه</small><i data-fa="فقط ویژهٔ VIP" data-en="VIP only">فقط ویژهٔ VIP</i></div>
+              <div class="profile-background-choice premium-preview pro-gothic" aria-disabled="true"><span data-fa="کلیسای نور" data-en="Cathedral of Light">کلیسای نور</span><small data-fa="مجموعه معماری رازآلود" data-en="Mystic architecture">مجموعه معماری رازآلود</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-ancient" aria-disabled="true"><span data-fa="میراث باستان" data-en="Ancient Legacy">میراث باستان</span><small data-fa="تمدن‌های فراموش‌شده" data-en="Forgotten civilizations">تمدن‌های فراموش‌شده</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-landmark" aria-disabled="true"><span data-fa="ونیز در شب" data-en="Venice at Night">ونیز در شب</span><small data-fa="شهرهای افسانه‌ای" data-en="Legendary cities">شهرهای افسانه‌ای</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-cosmos" aria-disabled="true"><span data-fa="فراتر از کهکشان" data-en="Beyond the Galaxy">فراتر از کهکشان</span><small data-fa="جهان‌های ناشناخته" data-en="Unknown worlds">جهان‌های ناشناخته</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-heaven" aria-disabled="true"><span data-fa="باغ آسمانی" data-en="Celestial Garden">باغ آسمانی</span><small data-fa="سرزمین نور و آرامش" data-en="Realm of light and peace">سرزمین نور و آرامش</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-shadow" aria-disabled="true"><span data-fa="قلعه سایه‌ها" data-en="Castle of Shadows">قلعه سایه‌ها</span><small data-fa="قلمرو تاریکی" data-en="Realm of darkness">قلمرو تاریکی</small><i data-fa="به‌زودی" data-en="Coming soon">به‌زودی</i></div>
+              <div class="profile-background-choice premium-preview pro-ronaldo" aria-disabled="true"><span data-fa="ضربهٔ افسانه‌ای" data-en="Legendary Bicycle Kick">ضربهٔ افسانه‌ای</span><small data-fa="کریستیانو رونالدو × جان‌لوئیجی بوفون" data-en="Cristiano Ronaldo × Gianluigi Buffon">کریستیانو رونالدو × جان‌لوئیجی بوفون</small><i data-fa="تصویر در انتظار" data-en="Artwork pending">تصویر در انتظار</i></div>
+            </div>
+          </section>
+          <p id="profileBackgroundNotice" class="notice" role="status"></p>
+        </section>
+        <section id="profileBadgesPanel" class="profile-badges-panel hidden" aria-labelledby="profileBadgesTitle">
+          <div class="profile-badges-heading">
+            <h3 id="profileBadgesTitle" data-fa="نشان‌ها و افتخارات" data-en="Badges and achievements">نشان‌ها و افتخارات</h3>
+            <button id="profileBadgesClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button>
+          </div>
+          <p class="wallet-note" data-fa="این نشان‌ها یادگار رفتارها و تجربه‌های تو در جهان قاصدک‌اند." data-en="These badges celebrate your actions and experiences in Qasedak.">این نشان‌ها یادگار رفتارها و تجربه‌های تو در جهان قاصدک‌اند.</p>
+          <div id="profileBadgeList" class="profile-badge-list"><p class="empty">هنوز نشانی نگرفته‌ای.</p></div>
+        </section>
+        <section id="profilePrivacyPanel" class="profile-privacy-panel hidden" aria-labelledby="profilePrivacyTitle">
+          <div class="profile-badges-heading"><h3 id="profilePrivacyTitle" data-fa="حریم خصوصی" data-en="Privacy">حریم خصوصی</h3><button id="profilePrivacyClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button></div>
+          <label class="privacy-option" for="privacyShowBiography">
+            <span><strong data-fa="نمایش بیوگرافی" data-en="Show biography">نمایش بیوگرافی</strong><small data-fa="اگر خاموش باشد، بیوگرافی تو در برخوردها و ارتباط‌ها برای دیگران نمایش داده نمی‌شود." data-en="When off, other people won't see your biography in encounters or connections.">اگر خاموش باشد، بیوگرافی تو در برخوردها و ارتباط‌ها برای دیگران نمایش داده نمی‌شود.</small></span>
+            <input id="privacyShowBiography" type="checkbox" checked>
+          </label>
+          <label class="privacy-option" for="privacyShowInDiscovery">
+            <span><strong data-fa="حضور در اکتشاف" data-en="Appear in discovery">حضور در اکتشاف</strong><small data-fa="اگر خاموش باشد، قاصدک‌های تازه‌ات برای آشنایی‌های جدید در صف اکتشاف قرار نمی‌گیرند." data-en="When off, your new dandelions won't be offered for new encounters in discovery.">اگر خاموش باشد، قاصدک‌های تازه‌ات برای آشنایی‌های جدید در صف اکتشاف قرار نمی‌گیرند.</small></span>
+            <input id="privacyShowInDiscovery" type="checkbox" checked>
+          </label>
+          <label class="privacy-option" for="privacyShowAge">
+            <span><strong data-fa="نمایش سن" data-en="Show age">نمایش سن</strong><small data-fa="اگر خاموش باشد، سن تو در نمایهٔ عمومی و اطلاعات آشنایی‌ها نمایش داده نمی‌شود." data-en="When off, your age won't appear on your public profile or encounter details.">اگر خاموش باشد، سن تو در نمایهٔ عمومی و اطلاعات آشنایی‌ها نمایش داده نمی‌شود.</small></span>
+            <input id="privacyShowAge" type="checkbox" checked>
+          </label>
+          <button id="savePrivacyButton" class="primary" type="button" data-fa="ذخیره تنظیمات" data-en="Save settings">ذخیره تنظیمات</button><p id="privacyNotice" class="notice" role="status"></p>
+        </section>
+        <section id="profileSettingsPanel" class="profile-privacy-panel hidden" aria-labelledby="profileSettingsTitle">
+          <div class="profile-badges-heading"><h3 id="profileSettingsTitle" data-fa="تنظیمات حساب" data-en="Account settings">تنظیمات حساب</h3><button id="profileSettingsClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button></div>
+          <div class="profile-menu-actions">
+            <button id="profileLanguageShortcut" type="button" data-fa="تغییر زبان" data-en="Change language">تغییر زبان</button>
+            <button id="profilePasswordShortcut" type="button" data-fa="تغییر رمز عبور" data-en="Change password">تغییر رمز عبور</button>
+            <button id="profileLogoutShortcut" type="button" data-fa="خروج از حساب" data-en="Sign out">خروج از حساب</button>
+          </div>
+        </section>
+        <section id="profileSecurityPanel" class="profile-privacy-panel hidden" aria-labelledby="profileSecurityTitle">
+          <div class="profile-badges-heading"><h3 id="profileSecurityTitle" data-fa="امنیت حساب" data-en="Account security">امنیت حساب</h3><button id="profileSecurityClose" class="text-button" type="button" data-fa="بستن" data-en="Close">بستن</button></div>
+          <p class="muted" data-fa="برای تغییر رمز عبور، ابتدا رمز فعلی‌ات را وارد کن." data-en="Enter your current password before choosing a new one.">برای تغییر رمز عبور، ابتدا رمز فعلی‌ات را وارد کن.</p>
+          <label for="currentPasswordInput" data-fa="رمز عبور فعلی" data-en="Current password">رمز عبور فعلی</label><input id="currentPasswordInput" type="password" autocomplete="current-password">
+          <label for="newPasswordInput" data-fa="رمز عبور جدید" data-en="New password">رمز عبور جدید</label><input id="newPasswordInput" type="password" minlength="8" autocomplete="new-password">
+          <label for="confirmPasswordInput" data-fa="تکرار رمز عبور جدید" data-en="Confirm new password">تکرار رمز عبور جدید</label><input id="confirmPasswordInput" type="password" minlength="8" autocomplete="new-password">
+          <button id="savePasswordButton" class="primary" type="button" data-fa="ذخیره رمز عبور جدید" data-en="Save new password">ذخیره رمز عبور جدید</button><p id="passwordNotice" class="notice" role="status"></p>
+        </section>
+        <p id="profileHubNotice" class="notice" role="status"></p>
+      </div>
+      <div id="profileGuestPanel" class="account-status hidden">
+        <span data-fa="برای دیدن پروفایل و کیف پولت وارد حساب شو." data-en="Sign in to view your profile and wallet.">برای دیدن پروفایل و کیف پولت وارد حساب شو.</span>
+        <button id="profileGuestLogin" class="secondary" type="button" data-fa="ورود یا ثبت‌نام" data-en="Sign in or create an account">ورود یا ثبت‌نام</button>
+      </div>
+    </section>
+    <section id="sendView" class="view">
+      <p class="eyebrow" data-fa="سپردن قاصدک به باد" data-en="Set a dandelion free">سپردن قاصدک به باد</p>
+      <h2 data-fa="مسیرت را به اتفاق بسپار" data-en="Let chance choose the path">مسیرت را به اتفاق بسپار</h2>
+      <p class="muted" data-fa="قاصدک تو فقط در مسیر کسانی قرار می‌گیرد که آن‌ها هم قاصدکی رها کرده‌اند. هیچ جست‌وجو یا انتخاب مستقیمی در کار نیست." data-en="Your dandelion can meet only someone who has also released one. No searching or direct selection.">قاصدک تو فقط در مسیر کسانی قرار می‌گیرد که آن‌ها هم قاصدکی رها کرده‌اند. هیچ جست‌وجو یا انتخاب مستقیمی در کار نیست.</p>
+      <div class="release-symbol" aria-hidden="true">✺</div>
+      <p id="releaseBalance" class="account-status" data-fa="برای دیدن موجودی وارد حساب شو." data-en="Sign in to see your balance.">برای دیدن موجودی وارد حساب شو.</p>
+      <button id="releaseButton" class="primary" data-fa="رها کردن یک قاصدک" data-en="Release a dandelion">رها کردن یک قاصدک</button>
+      <p id="sendNotice" class="notice" role="status"></p>
+      <button id="diagnosticsButton" class="secondary" data-fa="بررسی فنی مسیر (بدون مصرف بذر)" data-en="Check dandelion route (no seed cost)">بررسی فنی مسیر (بدون مصرف بذر)</button>
+      <p id="diagnosticsNotice" class="notice" role="status"></p>
+    </section>
+    <section id="encountersView" class="view">
+      <p class="eyebrow" data-fa="برخوردهای مسیر" data-en="Encounters along the way">برخوردهای مسیر</p>
+      <h2 data-fa="قاصدک‌هایی که به تو رسیده‌اند" data-en="Dandelions that found you">قاصدک‌هایی که به تو رسیده‌اند</h2>
+      <p class="muted" data-fa="پیش از هر تصمیم، می‌توانی بیوگرافی طرف مقابل را بخوانی." data-en="Read the other person's biography before deciding.">پیش از هر تصمیم، می‌توانی بیوگرافی طرف مقابل را بخوانی.</p>
+      <p id="encounterNotice" class="notice" role="status"></p><div id="encounterList" class="encounter-list"><p class="empty">هنوز برخوردی نداری.</p></div>
+      <h3 data-fa="نشان‌های تو" data-en="Your badges">نشان‌های تو</h3>
+      <div id="badgeList" class="badge-list"><p class="empty">هنوز نشانی نگرفته‌ای.</p></div>
+    </section>
+    <section id="wheelView" class="view">
+      <p class="eyebrow" data-fa="فرصت‌های قاصدک" data-en="Qasedak opportunities">فرصت‌های قاصدک</p>
+      <h2 data-fa="گردونه‌های قاصدک" data-en="Qasedak Wheels">گردونه‌های قاصدک</h2>
+      <p class="muted" data-fa="هر چرخش واقعاً می‌چرخد؛ نتیجه در سرور مشخص و جایزه مستقیم به موجودی اضافه می‌شود." data-en="Every wheel really spins; the server selects the result and credits your balance.">هر چرخش واقعاً می‌چرخد؛ نتیجه در سرور مشخص و جایزه مستقیم به موجودی اضافه می‌شود.</p>
+      <article class="wheel-card">
+        <h3 data-fa="گردونهٔ روزانه" data-en="Daily wheel">گردونهٔ روزانه</h3>
+        <p data-fa="هر روز یک بار رایگان؛ جایزه‌های معمولی و کاربردی" data-en="One free spin every day; useful standard rewards">هر روز یک بار رایگان؛ جایزه‌های معمولی و کاربردی</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div id="dailyPrizeWheel" class="fortune-wheel daily-wheel-nine" role="img" aria-label="گردونه روزانه با قاصدک، آواتار، پس‌زمینه و سهمیه رسانه">
+            <span>۱ قاصدک</span><span>۲ قاصدک</span><span>۳ قاصدک</span><span>آواتار</span><span>پس‌زمینه</span><span>موزیک +۱</span><span>عکس +۱</span><span>وویس +۱</span><span>بدون جایزه</span>
+          </div>
+          <div class="wheel-hub" aria-hidden="true">✳</div>
+        </div>
+        <div class="wheel-prize-rows" aria-label="جایزه‌های گردونه روزانه">
+          <div data-fa="۱ قاصدک" data-en="1 dandelion">۱ قاصدک</div><div data-fa="۲ قاصدک" data-en="2 dandelions">۲ قاصدک</div><div data-fa="۳ قاصدک" data-en="3 dandelions">۳ قاصدک</div>
+          <div data-fa="آواتار معمولی" data-en="Standard avatar">آواتار معمولی</div><div data-fa="پس‌زمینه معمولی" data-en="Standard background">پس‌زمینه معمولی</div><div data-fa="۱ ارسال موسیقی اضافه" data-en="1 extra music upload">۱ ارسال موسیقی اضافه</div>
+          <div data-fa="۱ ارسال عکس اضافه" data-en="1 extra photo upload">۱ ارسال عکس اضافه</div><div data-fa="۱ ارسال وویس اضافه" data-en="1 extra voice upload">۱ ارسال وویس اضافه</div><div class="no-prize-row" data-fa="وای! چیزی برنده نشدی" data-en="Oops! No prize this time">وای! چیزی برنده نشدی</div>
+        </div>
+        <small id="dailyWheelStatus" data-fa="در حال بررسی..." data-en="Checking...">در حال بررسی...</small>
+        <button id="dailyWheelSpinButton" class="primary" type="button" data-fa="چرخاندن گردونهٔ روزانه" data-en="Spin daily wheel" disabled>چرخاندن گردونهٔ روزانه</button>
+      </article>
+      <article class="wheel-card legendary-wheel-card">
+        <h3 data-fa="گردونهٔ افسانه‌ای" data-en="Legendary wheel">گردونهٔ افسانه‌ای</h3>
+        <p data-fa="جایزه‌های کمیاب؛ فعلاً چرخش رایگان هدیهٔ تولد فعال است." data-en="Rare rewards; the free birthday spin is currently available.">جایزه‌های کمیاب؛ فعلاً چرخش رایگان هدیهٔ تولد فعال است.</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <div id="birthdayPrizeWheel" class="fortune-wheel legendary-wheel legendary-wheel-ten" role="img" aria-label="گردونه افسانه‌ای با قاصدک، آواتار، پس‌زمینه و اعتبار رسانه">
+            <span>۵ قاصدک</span><span>۱۰ قاصدک</span><span>۲۰ قاصدک</span><span>آواتار</span><span>پس‌زمینه</span><span>۱۰ موزیک</span><span>۱۰ عکس</span><span>۱۰ وویس</span><span>۵ فیلم</span>
+          </div>
+          <div class="wheel-hub" aria-hidden="true">♛</div>
+        </div>
+        <div class="wheel-prize-rows legendary-prize-rows" aria-label="جایزه‌های گردونه افسانه‌ای">
+          <div data-fa="۵ قاصدک" data-en="5 dandelions">۵ قاصدک</div><div data-fa="۱۰ قاصدک" data-en="10 dandelions">۱۰ قاصدک</div><div data-fa="۲۰ قاصدک" data-en="20 dandelions">۲۰ قاصدک</div>
+          <div data-fa="آواتار افسانه‌ای" data-en="Legendary avatar">آواتار افسانه‌ای</div><div data-fa="پس‌زمینه افسانه‌ای" data-en="Legendary background">پس‌زمینه افسانه‌ای</div><div data-fa="۱۰ اعتبار موسیقی" data-en="10 music credits">۱۰ اعتبار موسیقی</div>
+          <div data-fa="۱۰ اعتبار عکس" data-en="10 photo credits">۱۰ اعتبار عکس</div><div data-fa="۱۰ اعتبار وویس" data-en="10 voice credits">۱۰ اعتبار وویس</div><div data-fa="۵ اعتبار فیلم" data-en="5 video credits">۵ اعتبار فیلم</div>
+        </div>
+        <p><strong data-fa="هدیهٔ تولد:" data-en="Birthday gift:">هدیهٔ تولد:</strong> <span data-fa="یک چرخش رایگان در روز تولد، مستقل از گردونهٔ روزانه." data-en="One free spin on your birthday, separate from the daily wheel.">یک چرخش رایگان در روز تولد، مستقل از گردونهٔ روزانه.</span></p>
+        <small id="birthdayWheelStatus" data-fa="در حال بررسی..." data-en="Checking...">در حال بررسی...</small>
+        <button id="birthdayWheelSpinButton" class="secondary" type="button" data-fa="استفاده از هدیهٔ تولد" data-en="Use birthday gift" disabled>استفاده از هدیهٔ تولد</button>
+        <p class="muted" data-fa="فرصت اول هر ماه مستقل است؛ جزئیاتش به‌زودی مشخص می‌شود. پرداخت پولی هنوز فعال نیست." data-en="The first-of-month opportunity is separate; details are coming soon. Paid spins are not enabled.">فرصت اول هر ماه مستقل است؛ جزئیاتش به‌زودی مشخص می‌شود. پرداخت پولی هنوز فعال نیست.</p>
+      </article>
+      <p class="vip-media-note" data-fa="مزیت VIP در برنامه: ارسال عکس، موسیقی، وویس و فیلم بدون محدودیت روزانه؛ فعال‌سازی پس از آماده‌شدن خرید و تأیید امن عضویت." data-en="VIP app benefit: photo, music, voice and video sharing without daily limits; enabled only after secure membership verification.">مزیت VIP در برنامه: ارسال عکس، موسیقی، وویس و فیلم بدون محدودیت روزانه؛ فعال‌سازی پس از آماده‌شدن خرید و تأیید امن عضویت.</p>
+      <div class="wheel-sound-row"><button id="wheelSoundToggle" class="text-button" type="button" aria-pressed="true">🔊 صدای جشن: روشن</button><small data-fa="افکت اختصاصی هنگام اعلام جایزه پخش می‌شود." data-en="An original sound effect plays when a prize is announced.">افکت اختصاصی هنگام اعلام جایزه پخش می‌شود.</small></div>
+      <p id="wheelNotice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section id="messagesView" class="view chat-view">
+      <div id="chatInboxView">
+        <p class="eyebrow" data-fa="پیام‌های قاصدک" data-en="Qasedak messages">پیام‌های قاصدک</p>
+        <h2 data-fa="گفت‌وگوهای تو" data-en="Your conversations">گفت‌وگوهای تو</h2>
+        <p class="muted" data-fa="هر گفت‌وگو، ادامهٔ یک برخورد دوطرفه است." data-en="Every conversation begins with a mutual connection.">هر گفت‌وگو، ادامهٔ یک برخورد دوطرفه است.</p>
+        <div id="conversationList" class="conversation-list"><p class="empty">هنوز گفت‌وگویی نداری.</p></div>
+      </div>
+      <div id="chatRoomView" class="chat-room hidden">
+        <div class="chat-room-top">
+          <button id="backToInboxButton" class="chat-back" type="button" aria-label="بازگشت">→</button>
+          <button id="chatProfileButton" class="chat-person" type="button">
+            <span id="chatAvatar" class="chat-avatar">✳</span>
+            <span><strong id="chatPersonName">گفت‌وگو</strong><small id="chatPersonUsername">@username</small></span>
+          </button>
+          <span class="chat-lock" title="ارتباط تأییدشده">✧</span>
+        </div>
+        <div id="chatThread" class="chat-thread"><p class="empty">پیامی در این گفت‌وگو نیست؛ اولین پیام را تو بفرست.</p></div>
+        <div class="chat-compose">
+          <textarea id="chatInput" maxlength="500" rows="1" placeholder="پیامت را اینجا بنویس..."></textarea>
+          <div class="chat-compose-bottom"><span class="counter"><span id="chatCharCount">0</span>/500</span><div class="chat-media-actions"><button id="chatMediaButton" class="chat-tool" type="button" aria-label="افزودن عکس یا فیلم">＋</button><button id="chatVideoButton" class="chat-tool" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto;min-height:40px;white-space:nowrap;position:relative;z-index:5" type="button" data-fa="🎬 ویدئو" data-en="🎬 Video">🎬 ویدئو</button><button id="chatMusicButton" class="chat-tool" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto;min-height:36px;white-space:nowrap" type="button" data-fa="🎵 موسیقی" data-en="🎵 Music">🎵 موسیقی</button><button id="voiceRecordButton" class="chat-tool" type="button" data-fa="🎙 ضبط صدا" data-en="🎙 Record voice">🎙 ضبط صدا</button><button id="chatSendButton" class="primary chat-send" type="button" data-fa="ارسال" data-en="Send">ارسال</button></div></div>
+          <input id="chatMediaInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple><input id="chatVideoInput" class="hidden" type="file" accept="video/mp4,video/webm,video/quicktime" multiple><input id="chatMusicInput" class="hidden" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav,audio/webm,audio/aac,audio/x-m4a" multiple>
+          <div id="mediaPreview" class="media-preview hidden" aria-live="polite"></div>
+          <progress id="mediaUploadProgress" class="media-upload-progress hidden" max="100" value="0"></progress>
+        </div>
+        <p id="chatNotice" class="notice" role="status"></p>
+      </div>
+      <div id="chatProfileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+        <div class="profile-modal-card">
+          <button id="closeChatProfileButton" class="profile-modal-close" type="button" aria-label="بستن">×</button>
+          <div id="profileModalCover" class="public-profile-cover bg-aurora"><span id="profileModalAvatar" class="chat-avatar profile-avatar">✳</span></div>
+          <h3 id="profileModalName">نام کاربر</h3>
+          <p id="profileModalUsername" class="muted">@username</p>
+
+          <p id="profileModalConnection" class="profile-modal-connection">ارتباط تأییدشده</p>
+          <section id="profileModalAgeSection" class="public-profile-section hidden"><h4 id="profileModalAgeLabel">سن</h4><p id="profileModalAge"></p></section>
+          <section class="public-profile-section"><h4 id="profileModalBioLabel">دربارهٔ من</h4><p id="profileModalBio" class="profile-modal-bio">بیوگرافی</p></section>
+          <section class="public-profile-section"><h4 id="profileModalAccountLabel">شناسهٔ عمومی</h4><p id="profileModalAccount" class="profile-modal-account">@username</p></section>
+          <p class="profile-modal-note" data-fa="فقط اطلاعات عمومی‌ای نمایش داده می‌شود که صاحب حساب برای پروفایلش ثبت کرده است." data-en="Only information the account owner has made public is shown.">فقط اطلاعات عمومی‌ای نمایش داده می‌شود که صاحب حساب برای پروفایلش ثبت کرده است.</p>
+        </div>
+      </div>
+      <select id="connectionSelect" class="form-select hidden" aria-hidden="true"><option value="">ابتدا یک ارتباط بساز</option></select>
+      <div id="messageList" class="hidden"></div>
+    </section>    <section id="shopView" class="view store-view">
+      <p class="eyebrow" data-fa="بازار قاصدک" data-en="Qasedak marketplace">بازار قاصدک</p>
+      <h2 data-fa="فروشگاه قاصدک" data-en="Qasedak Store">فروشگاه قاصدک</h2>
+      <p class="muted" data-fa="قیمت‌ها به‌صورت اولیه ثبت شده‌اند. پرداخت با تومان، یورو و تتر در نظر گرفته شده است." data-en="These are the initial prices. Payments are planned in IRR toman, EUR and USDT.">قیمت‌ها به‌صورت اولیه ثبت شده‌اند. پرداخت با تومان، یورو و تتر در نظر گرفته شده است.</p>
+
+      <article class="store-product store-vip">
+        <div class="store-product-top"><span class="store-icon">👑</span><span class="store-tag" data-fa="دائمی" data-en="Lifetime">دائمی</span></div>
+        <h3 data-fa="عضویت VIP مادام‌العمر" data-en="Lifetime VIP membership">عضویت VIP مادام‌العمر</h3>
+        <p data-fa="یک بار پرداخت؛ دسترسی همیشگی به تمام امکانات عادی قاصدک و محدودیت‌های رسانه‌ای VIP. چرخ افسانه‌ای و آیتم‌های مصرفی جداگانه محاسبه می‌شوند." data-en="One payment for permanent access to regular Qasedak features and VIP media limits. Legendary wheel spins and consumable items remain separate.">یک بار پرداخت؛ دسترسی همیشگی به تمام امکانات عادی قاصدک و محدودیت‌های رسانه‌ای VIP. چرخ افسانه‌ای و آیتم‌های مصرفی جداگانه محاسبه می‌شوند.</p>
+        <div class="store-prices"><span>۴۹۹٬۰۰۰ تومان</span><span>€9.99</span><span>9.99 USDT</span></div>
+        <button class="secondary store-buy" type="button" disabled data-fa="خرید به‌زودی فعال می‌شود" data-en="Purchases coming soon">خرید به‌زودی فعال می‌شود</button>
+      </article>
+
+      <h3 class="store-section-title" data-fa="قاصدک‌ها" data-en="Dandelions">قاصدک‌ها</h3>
+      <div class="store-grid">
+        <article class="store-product"><span class="store-icon">✳</span><h3 data-fa="۱۰ قاصدک" data-en="10 dandelions">۱۰ قاصدک</h3><div class="store-prices"><span>۴۹٬۰۰۰ تومان</span><span>€0.99</span><span>0.99 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+        <article class="store-product"><span class="store-icon">✳✳</span><h3 data-fa="۳۰ قاصدک" data-en="30 dandelions">۳۰ قاصدک</h3><div class="store-prices"><span>۱۱۹٬۰۰۰ تومان</span><span>€2.49</span><span>2.49 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+        <article class="store-product"><span class="store-icon">✳✳✳</span><h3 data-fa="۷۵ قاصدک" data-en="75 dandelions">۷۵ قاصدک</h3><div class="store-prices"><span>۲۴۹٬۰۰۰ تومان</span><span>€4.99</span><span>4.99 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+        <article class="store-product"><span class="store-icon">✺</span><h3 data-fa="۱۶۰ قاصدک" data-en="160 dandelions">۱۶۰ قاصدک</h3><div class="store-prices"><span>۴۴۹٬۰۰۰ تومان</span><span>€8.99</span><span>8.99 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+      </div>
+
+      <h3 class="store-section-title" data-fa="چرخ افسانه‌ای" data-en="Legendary wheel">چرخ افسانه‌ای</h3>
+      <article class="store-product">
+        <span class="store-icon">🎡</span><h3 data-fa="یک بار چرخش افسانه‌ای" data-en="One legendary spin">یک بار چرخش افسانه‌ای</h3>
+        <p data-fa="هر بار استفاده هزینه جداگانه دارد و شامل VIP نیست." data-en="Each spin is charged separately and is not included with VIP.">هر بار استفاده هزینه جداگانه دارد و شامل VIP نیست.</p>
+        <div class="store-prices"><span>۴۹٬۰۰۰ تومان</span><span>€0.99</span><span>0.99 USDT</span></div>
+        <button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button>
+      </article>
+
+      <h3 class="store-section-title" data-fa="آیتم‌های پروفایل" data-en="Profile items">آیتم‌های پروفایل</h3>
+      <div class="store-grid">
+        <article class="store-product"><span class="store-icon">🎭</span><h3 data-fa="آواتار ویژه" data-en="Premium avatar">آواتار ویژه</h3><div class="store-prices"><span>۳۹٬۰۰۰ تومان</span><span>€0.79</span><span>0.79 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+        <article class="store-product"><span class="store-icon">🖼</span><h3 data-fa="پس‌زمینه ویژه" data-en="Premium background">پس‌زمینه ویژه</h3><div class="store-prices"><span>۵۹٬۰۰۰ تومان</span><span>€1.19</span><span>1.19 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+        <article class="store-product"><span class="store-icon">◇</span><h3 data-fa="قاب ویژه" data-en="Premium frame">قاب ویژه</h3><div class="store-prices"><span>۲۹٬۰۰۰ تومان</span><span>€0.59</span><span>0.59 USDT</span></div><button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button></article>
+      </div>
+
+      <h3 class="store-section-title" data-fa="اعتبار رسانه" data-en="Media credits">اعتبار رسانه</h3>
+      <article class="store-product">
+        <span class="store-icon">🎙</span><h3 data-fa="۱۰ اعتبار اضافه رسانه" data-en="10 extra media credits">۱۰ اعتبار اضافه رسانه</h3>
+        <p data-fa="برای ارسال عکس، موسیقی، پیام صوتی یا ویدئو؛ اعتبارها جدا از سهمیه روزانه هستند." data-en="For photos, music, voice messages or videos; credits are separate from daily limits.">برای ارسال عکس، موسیقی، پیام صوتی یا ویدئو؛ اعتبارها جدا از سهمیه روزانه هستند.</p>
+        <div class="store-prices"><span>۴۹٬۰۰۰ تومان</span><span>€0.99</span><span>0.99 USDT</span></div>
+        <button class="secondary store-buy" type="button" disabled data-fa="به‌زودی" data-en="Coming soon">به‌زودی</button>
+      </article>
+      <p class="store-footnote" data-fa="در حال حاضر این صفحه فهرست و قیمت‌ها را نمایش می‌دهد؛ تا اتصال درگاه‌های پرداخت و ثبت امن سفارش، هیچ مبلغی دریافت نمی‌شود." data-en="This page currently displays the catalog and prices only. No payment is taken until payment providers and secure order processing are connected.">در حال حاضر این صفحه فهرست و قیمت‌ها را نمایش می‌دهد؛ تا اتصال درگاه‌های پرداخت و ثبت امن سفارش، هیچ مبلغی دریافت نمی‌شود.</p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button data-view="home" class="selected"><span>⌂</span><small data-fa="خانه" data-en="Home">خانه</small></button>
+    <button data-view="world"><span>✧</span><small data-fa="مزرعه" data-en="Farm">مزرعه</small></button>
+    <button data-view="send"><span>✳</span><small data-fa="رها کردن" data-en="Release">رها کردن</small></button>
+    <button data-view="messages"><span>☰</span><i id="messagesUnreadDot" class="messages-status-dot" aria-label="بدون پیام خوانده‌نشده"></i><small data-fa="پیام‌ها" data-en="Messages">پیام‌ها</small></button>
+    <button data-view="encounters"><span>✧</span><small data-fa="آشنایی‌ها" data-en="Connections">آشنایی‌ها</small></button>
+    <button data-view="shop"><span>🛍</span><small data-fa="فروشگاه" data-en="Store">فروشگاه</small></button>
+    <button data-view="profile"><span>♙</span><small data-fa="پروفایل" data-en="Profile">پروفایل</small></button>
+  </nav>
+  <div id="avatarLightbox" class="avatar-lightbox hidden" role="dialog" aria-modal="true" aria-label="Profile photo"><button id="avatarLightboxClose" class="avatar-lightbox-close" type="button" aria-label="Close">×</button><img id="avatarLightboxImage" alt="Profile photo" draggable="false"><div class="avatar-lightbox-controls" role="group" aria-label="Photo zoom controls"><button id="avatarZoomOut" type="button" aria-label="Zoom out">−</button><button id="avatarZoomReset" type="button" aria-label="Reset zoom">۱×</button><button id="avatarZoomIn" type="button" aria-label="Zoom in">+</button></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+  <script src="app.js?v=20261206-58"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=qasedakTurnstileReady&amp;render=explicit" async defer></script>
+</body>
+</html>
