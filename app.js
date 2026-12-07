@@ -554,6 +554,7 @@
     $('#supportOpenButton').textContent = isSupportAdminAccount
       ? (language === 'fa' ? 'پنل مدیریت پشتیبانی' : 'Support admin panel')
       : (language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support');
+    $('#supportOpenButton').classList.remove('has-unread');
     $('#supportPanel').classList.add('hidden');
     $('#supportAdminPanel').classList.add('hidden');
     updateAccountUI();
@@ -598,6 +599,7 @@
     $('#supportPanel').classList.add('hidden');
     $('#supportAdminPanel').classList.add('hidden');
     $('#supportOpenButton').textContent = language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support';
+    $('#supportOpenButton').classList.remove('has-unread');
     if (realtimeUnsubscribe) realtimeUnsubscribe();
     realtimeUnsubscribe = null;
     currentUser = null;
@@ -664,6 +666,38 @@
     }
   }
 
+  function supportSeenStorageKey(isAdmin) {
+    return 'q_support_seen_' + (currentUser?.$id || 'guest') + (isAdmin ? '_admin' : '_user');
+  }
+
+  function updateSupportUnreadDot(rows, isAdmin, markSeen = false) {
+    if (!currentUser) return;
+    const relevant = (rows || []).filter(ticket => isAdmin
+      ? ticket.status !== 'answered'
+      : Boolean(ticket.adminReply || ticket.status === 'answered'));
+    const timestamp = relevant.reduce((latest, ticket) => {
+      const value = Date.parse(isAdmin ? ticket.createdAt : ticket.repliedAt);
+      return Number.isFinite(value) ? Math.max(latest, value) : latest;
+    }, 0);
+    const key = supportSeenStorageKey(isAdmin);
+    const seen = Number(localStorage.getItem(key) || 0);
+    if (markSeen && timestamp > seen) localStorage.setItem(key, String(timestamp));
+    const lastSeen = markSeen ? Math.max(seen, timestamp) : seen;
+    $('#supportOpenButton').classList.toggle('has-unread', timestamp > lastSeen);
+  }
+
+  async function checkSupportUnread() {
+    if (!currentUser || !currentUser.emailVerification) return;
+    try {
+      const result = await callCore('supportList');
+      const isAdmin = result.isAdmin === true;
+      const panel = isAdmin ? $('#supportAdminPanel') : $('#supportPanel');
+      const isOpen = panel && !panel.classList.contains('hidden');
+      updateSupportUnreadDot(result.rows || [], isAdmin, isOpen);
+      if (isOpen) renderSupportTickets(result.rows || [], isAdmin ? '#supportAdminTicketList' : '#supportTicketList', isAdmin);
+    } catch (_) {}
+  }
+
   async function loadSupportTickets(adminOnly = false) {
     const target = adminOnly ? '#supportAdminNotice' : '#supportNotice';
     setNotice(target, language === 'fa' ? 'در حال بارگذاری...' : 'Loading...');
@@ -679,6 +713,7 @@
       $('#supportAdminPanel').classList.toggle('hidden', !isAdmin);
       if (isAdmin) renderSupportTickets(result.rows || [], '#supportAdminTicketList', true);
       else renderSupportTickets(result.rows || [], '#supportTicketList', false);
+      updateSupportUnreadDot(result.rows || [], isAdmin, true);
       setNotice(target, '');
       return result;
     } catch (e) {
@@ -1676,6 +1711,7 @@
   $('#chatInput').addEventListener('input', (event) => { $('#chatCharCount').textContent = event.target.value.length; });
 
 
+  window.setInterval(checkSupportUnread, 30000);
   applyLanguage();
   updateAccountUI();
   processVerificationLink();
