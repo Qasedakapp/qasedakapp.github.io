@@ -52,7 +52,7 @@ jobs:
           mkdir -p www assets
           cp index.html app.js style.css icon.svg www/
           curl --fail --location "https://raw.githubusercontent.com/benigate/Qasedak.Github.io/main/6Tpkib5DddC1_WV9kGIfOUNYW07XpcA_ZEYac-M6cPG4DQ-JVuEAfIV0aO3WXTXmS5nXVbhcyTh0SbUaWoWTV7dU561EOqPc2B0ziuQVhpKHLXFMfPXo44Nj.jpg" -o /tmp/qasedak-launcher.jpg
-          convert /tmp/qasedak-launcher.jpg -resize 1024x1024 -background "#e8b96d" -gravity center -extent 1024x1024 assets/icon-only.png
+          convert /tmp/qasedak-launcher.jpg -resize 1024x1024 -background "#e8b96d" -gravity center -extent 1024x1024 assets/icon.png
 
       - name: Generate native Android project
         run: |
