@@ -655,16 +655,23 @@
     try {
       const result = await callCore('supportList');
       const isAdmin = result.isAdmin === true;
-      $('#supportAdminPanel').classList.toggle('hidden', !isAdmin);
-      $('#supportUserForm').classList.toggle('hidden', isAdmin);
       $('#supportOpenButton').textContent = isAdmin
         ? (language === 'fa' ? 'پنل مدیریت پشتیبانی' : 'Support admin panel')
         : (language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support');
+      // Show exactly one role-specific surface. Never leave the admin panel visible
+      // when a regular account signs in or when the role lookup fails.
+      $('#supportPanel').classList.toggle('hidden', isAdmin);
+      $('#supportAdminPanel').classList.toggle('hidden', !isAdmin);
       if (isAdmin) renderSupportTickets(result.rows || [], '#supportAdminTicketList', true);
-      if (!isAdmin && !adminOnly) renderSupportTickets(result.rows || [], '#supportTicketList', false);
+      else renderSupportTickets(result.rows || [], '#supportTicketList', false);
       setNotice(target, '');
       return result;
-    } catch (e) { setNotice(target, explainError(e), true); throw e; }
+    } catch (e) {
+      $('#supportPanel').classList.add('hidden');
+      $('#supportAdminPanel').classList.add('hidden');
+      setNotice(target, explainError(e), true);
+      throw e;
+    }
   }
 
   async function submitSupportTicket() {
@@ -1558,13 +1565,13 @@
   });
   $('#profileSettingsClose').addEventListener('click', () => $('#profileSettingsPanel').classList.add('hidden'));
   $('#supportOpenButton').addEventListener('click', async () => {
-    const opening = $('#supportPanel').classList.contains('hidden')
+    const isClosed = $('#supportPanel').classList.contains('hidden')
       && $('#supportAdminPanel').classList.contains('hidden');
-    $('#supportPanel').classList.add('hidden');
-    $('#supportAdminPanel').classList.add('hidden');
-    if (opening) {
-      try { await loadSupportTickets(false); }
-      catch {}
+    if (isClosed) {
+      try { await loadSupportTickets(false); } catch {}
+    } else {
+      $('#supportPanel').classList.add('hidden');
+      $('#supportAdminPanel').classList.add('hidden');
     }
   });
   $('#supportSignupButton').addEventListener('click', () => $('#supportGuestButton').click());
