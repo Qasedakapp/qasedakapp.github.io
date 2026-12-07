@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v44-support-and-header-fix';
+const CACHE = 'qasedak-v45-support-visible-clean-shell';
 const FILES = [
   './',
   './index.html',
