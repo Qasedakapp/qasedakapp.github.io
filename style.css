@@ -836,3 +836,5 @@ img, video, canvas, iframe {
 }
 
 /* Mobile viewport containment release marker. */
+
+/* Ensure the installed app picks up the latest shell. */
