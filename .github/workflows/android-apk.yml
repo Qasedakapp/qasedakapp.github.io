@@ -1,4 +1,5 @@
 name: Build Qasedak Android APK
+# Rebuild after support and cache invalidation fixes
 
 on:
   workflow_dispatch:
