@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v43-force-sw-update';
+const CACHE = 'qasedak-v44-support-and-header-fix';
 const FILES = [
   './',
   './index.html',
