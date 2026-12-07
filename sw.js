@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v41-no-turnstile';
+const CACHE = 'qasedak-v42-mobile-overflow-refresh';
 const FILES = [
   './',
   './index.html',
@@ -34,7 +34,8 @@ self.addEventListener('fetch', event => {
   // Always revalidate the app shell and registration code in installed PWAs.
   const isCritical = event.request.mode === 'navigate'
     || /\/app\.js(?:$|\?)/.test(url.pathname + url.search)
-    || url.pathname.endsWith('/index.html');
+    || url.pathname.endsWith('/index.html')
+    || /\/style\.css(?:$|\?)/.test(url.pathname + url.search);
 
   if (isCritical) {
     event.respondWith(
