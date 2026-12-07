@@ -1,5 +1,20 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.password-toggle');
+    if (!button) return;
+    const input = document.getElementById(button.dataset.target);
+    if (!input) return;
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    const faText = visible ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور';
+    const enText = visible ? 'Hide password' : 'Show password';
+    button.dataset.fa = faText;
+    button.dataset.en = enText;
+    button.textContent = language === 'fa' ? faText : enText;
+    button.setAttribute('aria-pressed', String(visible));
+  });
+
   const { Client, Account, TablesDB, Functions, Storage, ID, Query, Permission, Role } = window.Appwrite;
   const ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
   const PROJECT_ID = '6b12c6680001cabf3bda';
