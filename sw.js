@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v37-midnight-lounge';
+const CACHE = 'qasedak-v38-age-validation-utc';
 const FILES = [
   './',
   './index.html',
