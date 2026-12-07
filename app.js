@@ -610,6 +610,69 @@
     return payload;
   }
 
+  function renderSupportTickets(rows, target, adminMode = false) {
+    const list = $(target); list.replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement('p'); empty.className = 'empty';
+      empty.textContent = language === 'fa' ? 'هنوز درخواستی ثبت نشده است.' : 'No support requests yet.';
+      list.append(empty); return;
+    }
+    for (const ticket of rows) {
+      const card = document.createElement('article'); card.className = 'support-ticket';
+      const heading = document.createElement('strong'); heading.textContent = ticket.subject || (language === 'fa' ? 'بدون موضوع' : 'No subject');
+      const meta = document.createElement('small'); meta.textContent = (adminMode ? '@' + (ticket.username || 'unknown') + ' · ' : '') + (ticket.status === 'answered' ? (language === 'fa' ? 'پاسخ داده‌شده' : 'Answered') : (language === 'fa' ? 'در انتظار پاسخ' : 'Awaiting reply'));
+      const message = document.createElement('p'); message.textContent = ticket.message || '';
+      card.append(heading, meta, message);
+      if (ticket.adminReply) {
+        const reply = document.createElement('p'); reply.className = 'support-reply';
+        reply.textContent = (language === 'fa' ? 'پاسخ پشتیبانی: ' : 'Support reply: ') + ticket.adminReply;
+        card.append(reply);
+      }
+      if (adminMode) {
+        const replyInput = document.createElement('textarea'); replyInput.rows = 3; replyInput.maxLength = 3000;
+        replyInput.placeholder = language === 'fa' ? 'پاسخ برای کاربر...' : 'Reply to user...';
+        replyInput.value = ticket.adminReply || '';
+        const replyButton = document.createElement('button'); replyButton.className = 'secondary'; replyButton.type = 'button';
+        replyButton.textContent = language === 'fa' ? 'ارسال پاسخ' : 'Send reply';
+        replyButton.addEventListener('click', async () => {
+          replyButton.disabled = true;
+          try {
+            await callCore('supportReply', { ticketId: ticket.id, reply: replyInput.value });
+            setNotice('#supportAdminNotice', language === 'fa' ? 'پاسخ ثبت شد.' : 'Reply saved.');
+            await loadSupportTickets(true);
+          } catch (e) { setNotice('#supportAdminNotice', explainError(e), true); }
+          finally { replyButton.disabled = false; }
+        });
+        card.append(replyInput, replyButton);
+      }
+      list.append(card);
+    }
+  }
+
+  async function loadSupportTickets(adminOnly = false) {
+    const target = adminOnly ? '#supportAdminNotice' : '#supportNotice';
+    setNotice(target, language === 'fa' ? 'در حال بارگذاری...' : 'Loading...');
+    try {
+      const result = await callCore('supportList');
+      $('#supportAdminPanel').classList.toggle('hidden', !result.isAdmin);
+      if (result.isAdmin) renderSupportTickets(result.rows || [], '#supportAdminTicketList', true);
+      if (!adminOnly) renderSupportTickets(result.rows || [], '#supportTicketList', false);
+      setNotice(target, '');
+      return result;
+    } catch (e) { setNotice(target, explainError(e), true); throw e; }
+  }
+
+  async function submitSupportTicket() {
+    const button = $('#supportSendButton'); button.disabled = true;
+    try {
+      await callCore('supportCreate', { subject: $('#supportSubject').value, message: $('#supportMessage').value });
+      $('#supportSubject').value = ''; $('#supportMessage').value = '';
+      setNotice('#supportNotice', language === 'fa' ? 'درخواستت ثبت شد؛ پاسخ را همین‌جا دریافت می‌کنی.' : 'Your request was submitted. You will receive the reply here.');
+      await loadSupportTickets(false);
+    } catch (e) { setNotice('#supportNotice', explainError(e), true); }
+    finally { button.disabled = false; }
+  }
+
   async function releaseDandelion() {
     if (!currentUser || !currentUser.emailVerification) {
       show('account');
@@ -1489,6 +1552,22 @@
     $('#profileSettingsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   $('#profileSettingsClose').addEventListener('click', () => $('#profileSettingsPanel').classList.add('hidden'));
+  $('#supportOpenButton').addEventListener('click', async () => {
+    $('#supportPanel').classList.toggle('hidden');
+    if (!$('#supportPanel').classList.contains('hidden')) {
+      try { const result = await loadSupportTickets(false); $('#supportAdminPanel').classList.toggle('hidden', !result.isAdmin); }
+      catch {}
+    }
+  });
+  $('#supportGuestButton').addEventListener('click', () => {
+    setNotice('#supportGuestNotice', language === 'fa'
+      ? 'برای ثبت و پیگیری امن درخواست، ابتدا وارد حساب تأییدشده‌ات شو؛ سپس از پروفایل ← تنظیمات حساب ← تماس با پشتیبانی استفاده کن.'
+      : 'Sign in with a verified account, then open Profile → Account settings → Contact support to submit and track a request.');
+  });
+  $('#supportSendButton').addEventListener('click', submitSupportTicket);
+  $('#supportRefreshButton').addEventListener('click', () => loadSupportTickets(false).catch(() => {}));
+  $('#supportAdminRefreshButton').addEventListener('click', () => loadSupportTickets(true).catch(() => {}));
+
   $('#profilePasswordShortcut').addEventListener('click', () => {
     if (!currentUser) return;
     $('#currentPasswordInput').value = '';
