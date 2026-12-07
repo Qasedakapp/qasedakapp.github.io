@@ -654,9 +654,14 @@
     setNotice(target, language === 'fa' ? 'در حال بارگذاری...' : 'Loading...');
     try {
       const result = await callCore('supportList');
-      $('#supportAdminPanel').classList.toggle('hidden', !result.isAdmin);
-      if (result.isAdmin) renderSupportTickets(result.rows || [], '#supportAdminTicketList', true);
-      if (!adminOnly) renderSupportTickets(result.rows || [], '#supportTicketList', false);
+      const isAdmin = result.isAdmin === true;
+      $('#supportAdminPanel').classList.toggle('hidden', !isAdmin);
+      $('#supportUserForm').classList.toggle('hidden', isAdmin);
+      $('#supportOpenButton').textContent = isAdmin
+        ? (language === 'fa' ? 'پنل مدیریت پشتیبانی' : 'Support admin panel')
+        : (language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support');
+      if (isAdmin) renderSupportTickets(result.rows || [], '#supportAdminTicketList', true);
+      if (!isAdmin && !adminOnly) renderSupportTickets(result.rows || [], '#supportTicketList', false);
       setNotice(target, '');
       return result;
     } catch (e) { setNotice(target, explainError(e), true); throw e; }
@@ -1553,9 +1558,12 @@
   });
   $('#profileSettingsClose').addEventListener('click', () => $('#profileSettingsPanel').classList.add('hidden'));
   $('#supportOpenButton').addEventListener('click', async () => {
-    $('#supportPanel').classList.toggle('hidden');
-    if (!$('#supportPanel').classList.contains('hidden')) {
-      try { const result = await loadSupportTickets(false); $('#supportAdminPanel').classList.toggle('hidden', !result.isAdmin); }
+    const opening = $('#supportPanel').classList.contains('hidden')
+      && $('#supportAdminPanel').classList.contains('hidden');
+    $('#supportPanel').classList.add('hidden');
+    $('#supportAdminPanel').classList.add('hidden');
+    if (opening) {
+      try { await loadSupportTickets(false); }
       catch {}
     }
   });
