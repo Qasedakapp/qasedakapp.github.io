@@ -550,6 +550,12 @@
     currentUser = await account.get();
     currentPrefs = await account.getPrefs();
     currentProfile = await ensureProfile(currentUser);
+    const isSupportAdminAccount = String(currentProfile.username || "").trim().toLowerCase() === "benyaw67";
+    $('#supportOpenButton').textContent = isSupportAdminAccount
+      ? (language === 'fa' ? 'پنل مدیریت پشتیبانی' : 'Support admin panel')
+      : (language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support');
+    $('#supportPanel').classList.add('hidden');
+    $('#supportAdminPanel').classList.add('hidden');
     updateAccountUI();
     if (currentUser.emailVerification) {
       setupRealtime();
@@ -589,6 +595,9 @@
     try {
       await account.deleteSession({ sessionId: 'current' });
     } catch {}
+    $('#supportPanel').classList.add('hidden');
+    $('#supportAdminPanel').classList.add('hidden');
+    $('#supportOpenButton').textContent = language === 'fa' ? 'تماس با پشتیبانی' : 'Contact support';
     if (realtimeUnsubscribe) realtimeUnsubscribe();
     realtimeUnsubscribe = null;
     currentUser = null;
