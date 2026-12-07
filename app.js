@@ -1556,6 +1556,12 @@
   processVerificationLink();
   refreshSession();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    window.addEventListener('load', async () => {
+      try {
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+        const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        await registration.update();
+      } catch (_) {}
+    });
   }
 })();
