@@ -851,3 +851,6 @@ img, video, canvas, iframe {
 .support-ticket p{white-space:pre-wrap}
 .support-reply{padding:10px;border-radius:9px;background:rgba(115,170,135,.12)}
 .support-ticket button{margin-top:6px}
+
+#supportOpenButton{position:relative}
+#supportOpenButton.has-unread::after{content:"";display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.18);vertical-align:middle}
