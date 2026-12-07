@@ -560,11 +560,14 @@
       else renderSupportTickets(result.rows || [], '#supportTicketList', false);
       updateSupportUnreadDot(result.rows || [], isAdmin, true);
       setNotice(target, '');
+      setNotice('#supportOpenNotice', '');
       return result;
     } catch (e) {
       $('#supportPanel').classList.add('hidden');
       $('#supportAdminPanel').classList.add('hidden');
-      setNotice(target, explainError(e), true);
+      const message = explainError(e);
+      setNotice(target, message, true);
+      setNotice('#supportOpenNotice', message, true);
       throw e;
     }
   }
@@ -1463,10 +1466,15 @@
     const isClosed = $('#supportPanel').classList.contains('hidden')
       && $('#supportAdminPanel').classList.contains('hidden');
     if (isClosed) {
-      try { await loadSupportTickets(false); } catch {}
+      setNotice('#supportOpenNotice', language === 'fa' ? 'در حال اتصال به پشتیبانی...' : 'Connecting to support...');
+      $('#supportOpenButton').setAttribute('aria-busy', 'true');
+      try { await loadSupportTickets(false); }
+      catch (_) { /* The visible status line above the panels reports the failure. */ }
+      finally { $('#supportOpenButton').removeAttribute('aria-busy'); }
     } else {
       $('#supportPanel').classList.add('hidden');
       $('#supportAdminPanel').classList.add('hidden');
+      setNotice('#supportOpenNotice', '');
     }
   });
   $('#supportSignupButton').addEventListener('click', () => $('#supportGuestButton').click());
