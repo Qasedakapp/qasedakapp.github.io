@@ -795,3 +795,42 @@ body { min-width: 0; }
 main, .view, .view.active { width: 100%; min-width: 0; }
 main { max-width: 620px; }
 #signupTurnstile { max-width: 100%; }
+
+
+/* Strong mobile viewport containment for installed Android PWAs. */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none;
+}
+main, .view, .view.active, .topbar, .top-actions {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+main {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 4vw, 20px);
+}
+.topbar {
+  width: 100%;
+  padding-inline: clamp(10px, 3vw, 16px);
+}
+.top-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+#ambientMusicControls.ambient-music-controls {
+  max-width: calc(100vw - 16px) !important;
+}
