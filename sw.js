@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v40-mobile-layout';
+const CACHE = 'qasedak-v41-no-turnstile';
 const FILES = [
   './',
   './index.html',
