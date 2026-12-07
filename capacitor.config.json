@@ -3,6 +3,10 @@
   "appName": "قاصدک",
   "webDir": "www",
   "bundledWebRuntime": false,
+  "server": {
+    "url": "https://qasedakapp.github.io/",
+    "cleartext": false
+  },
   "android": {
     "allowMixedContent": false
   }
