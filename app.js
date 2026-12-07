@@ -365,11 +365,11 @@
   function ageFromBirthDate(value) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return null;
     const [year, month, day] = value.split('-').map(Number);
-    const date = new Date(year, month - 1, day);
-    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
     const today = new Date();
-    let age = today.getFullYear() - date.getFullYear();
-    if (today.getMonth() < date.getMonth() || (today.getMonth() === date.getMonth() && today.getDate() < date.getDate())) age--;
+    let age = today.getUTCFullYear() - year;
+    if (today.getUTCMonth() < month - 1 || (today.getUTCMonth() === month - 1 && today.getUTCDate() < day)) age--;
     return age;
   }
 
@@ -453,8 +453,16 @@
     const gender = $('#genderInput').value;
     const interestedGender = $('#interestInput').value;
     const adultDeclaration = $('#adultDeclaration').checked;
-    if (!displayName || !/^[a-z0-9_]{3,30}$/.test(username) || !email || password.length < 12 || !birthDate || !Number.isInteger(age) || age < 18 || age > 120 || !gender || !interestedGender || !adultDeclaration || $("#signupWebsite").value.trim()) {
-      setNotice('#authNotice', language === 'fa' ? 'همهٔ فیلدها را کامل کن و تأیید کن که ۱۸ سال یا بیشتر داری.' : 'Complete all fields and confirm that you are at least 18 years old.', true);
+    if (!birthDate || !Number.isInteger(age) || age < 18 || age > 120) {
+      setNotice('#authNotice', language === 'fa' ? 'تاریخ تولد معتبر وارد کن؛ ثبت‌نام فقط از ۱۸ سال به بالا ممکن است.' : 'Enter a valid date of birth. Registration is limited to ages 18 and over.', true);
+      return;
+    }
+    if (!adultDeclaration) {
+      setNotice('#authNotice', language === 'fa' ? 'لطفاً تیک تأیید ۱۸ سال یا بیشتر را فعال کن.' : 'Please check the 18-or-older confirmation box.', true);
+      return;
+    }
+    if (!displayName || !/^[a-z0-9_]{3,30}$/.test(username) || !email || password.length < 12 || !gender || !interestedGender || $("#signupWebsite").value.trim()) {
+      setNotice('#authNotice', language === 'fa' ? 'نام، نام کاربری، ایمیل، گذرواژه و ترجیحات را کامل و درست وارد کن.' : 'Complete the name, username, email, password and preferences correctly.', true);
       return;
     }
     if (!turnstileToken) {
