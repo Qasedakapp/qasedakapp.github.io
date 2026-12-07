@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v42-mobile-overflow-refresh';
+const CACHE = 'qasedak-v43-force-sw-update';
 const FILES = [
   './',
   './index.html',
