@@ -1,0 +1,9 @@
+{
+  "appId": "com.qasedak.app",
+  "appName": "قاصدک",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
