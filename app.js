@@ -637,16 +637,22 @@
         reply.textContent = (language === 'fa' ? 'پاسخ پشتیبانی: ' : 'Support reply: ') + ticket.adminReply;
         card.append(reply);
       }
-      if (adminMode) {
+      // A submitted reply is immutable in the admin list: show it as a record,
+      // and only offer the editor while the ticket is still awaiting its first reply.
+      if (adminMode && !ticket.adminReply) {
         const replyInput = document.createElement('textarea'); replyInput.rows = 3; replyInput.maxLength = 3000;
         replyInput.placeholder = language === 'fa' ? 'پاسخ برای کاربر...' : 'Reply to user...';
-        replyInput.value = ticket.adminReply || '';
         const replyButton = document.createElement('button'); replyButton.className = 'secondary'; replyButton.type = 'button';
         replyButton.textContent = language === 'fa' ? 'ارسال پاسخ' : 'Send reply';
         replyButton.addEventListener('click', async () => {
+          const replyText = replyInput.value.trim();
+          if (!replyText) {
+            setNotice('#supportAdminNotice', language === 'fa' ? 'متن پاسخ را بنویس.' : 'Enter a reply first.', true);
+            return;
+          }
           replyButton.disabled = true;
           try {
-            await callCore('supportReply', { ticketId: ticket.id, reply: replyInput.value });
+            await callCore('supportReply', { ticketId: ticket.id, reply: replyText });
             setNotice('#supportAdminNotice', language === 'fa' ? 'پاسخ ثبت شد.' : 'Reply saved.');
             await loadSupportTickets(true);
           } catch (e) { setNotice('#supportAdminNotice', explainError(e), true); }
