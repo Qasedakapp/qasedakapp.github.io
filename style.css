@@ -854,3 +854,5 @@ img, video, canvas, iframe {
 
 #supportOpenButton{position:relative}
 #supportOpenButton.has-unread::after{content:"";display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.18);vertical-align:middle}
+
+.music-coming-soon{opacity:.72;cursor:default;pointer-events:none}
