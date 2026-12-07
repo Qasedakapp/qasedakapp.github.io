@@ -1480,8 +1480,8 @@
   $('#supportSignupButton').addEventListener('click', () => $('#supportGuestButton').click());
   $('#supportGuestButton').addEventListener('click', () => {
     setNotice('#supportGuestNotice', language === 'fa'
-      ? 'برای ثبت و پیگیری امن درخواست، ابتدا وارد حساب تأییدشده‌ات شو؛ سپس از پروفایل ← تنظیمات حساب ← تماس با پشتیبانی استفاده کن.'
-      : 'Sign in with a verified account, then open Profile → Account settings → Contact support to submit and track a request.');
+      ? 'برای ثبت و پیگیری امن درخواست، ابتدا وارد حساب تأییدشده‌ات شو؛ سپس از بخش پروفایل، گزینهٔ تماس با پشتیبانی را باز کن.'
+      : 'Sign in with a verified account, then open Profile → Contact support to submit and track a request.');
   });
   $('#supportSendButton').addEventListener('click', submitSupportTicket);
   $('#supportRefreshButton').addEventListener('click', () => loadSupportTickets(false).catch(() => {}));
