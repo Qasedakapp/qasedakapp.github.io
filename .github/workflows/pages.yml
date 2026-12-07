@@ -115,19 +115,21 @@ jobs:
                     body: JSON.stringify({ body: JSON.stringify({ action: 'supportList' }), async: false })
                   });
                   const execution = await response.json();
-                  return { reachable: true, httpStatus: response.status, statusCode: execution.statusCode, responseBody: execution.responseBody };
+                  return { reachable: true, httpStatus: response.status, responseBody: execution.responseBody };
                 } catch (error) {
                   return { reachable: false, error: String(error) };
                 }
               }, { APPWRITE, PROJECT_ID });
               if (!functionProbe.reachable) throw new Error('Appwrite core function browser roundtrip failed: ' + JSON.stringify(functionProbe));
-              if (functionProbe.httpStatus >= 500 || functionProbe.statusCode !== 401) throw new Error('Core function did not return the expected unauthenticated response: ' + JSON.stringify(functionProbe));
+              const unauthenticatedBody = (() => { try { return JSON.parse(functionProbe.responseBody || '{}'); } catch { return {}; } })();
+              if (functionProbe.httpStatus >= 500 || unauthenticatedBody.error !== 'Authentication required.') throw new Error('Core function did not return the expected unauthenticated response: ' + JSON.stringify(functionProbe));
 
-              await page.getByRole('button', { name: /تماس با پشتیبانی/ }).first().click().catch(() => {});
+              await page.setViewportSize({ width: 1280, height: 800 });
               const desktop = await page.evaluate(() => {
                 const width = window.innerWidth;
                 return { viewport: width, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth };
               });
+              if (desktop.documentWidth > desktop.viewport + 2 || desktop.bodyWidth > desktop.viewport + 2) throw new Error('Desktop horizontal overflow: ' + JSON.stringify(desktop));
               if (runtimeErrors.length) throw new Error('Browser JavaScript errors: ' + runtimeErrors.join(' | '));
               console.log(JSON.stringify({ result: 'PASS', mobile, appwrite, functionProbe, desktop, runtimeErrors }, null, 2));
             } finally {
