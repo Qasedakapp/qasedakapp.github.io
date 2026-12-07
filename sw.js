@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v39-pwa-refresh';
+const CACHE = 'qasedak-v40-mobile-layout';
 const FILES = [
   './',
   './index.html',
