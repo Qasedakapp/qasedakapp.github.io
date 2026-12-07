@@ -838,3 +838,6 @@ img, video, canvas, iframe {
 /* Mobile viewport containment release marker. */
 
 /* Ensure the installed app picks up the latest shell. */
+
+.password-toggle{width:auto;margin:3px 0 8px;padding:5px 2px;text-align:right;font-size:12px;color:var(--gold)}
+.password-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px}
