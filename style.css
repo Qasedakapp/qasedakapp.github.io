@@ -834,3 +834,5 @@ img, video, canvas, iframe {
 #ambientMusicControls.ambient-music-controls {
   max-width: calc(100vw - 16px) !important;
 }
+
+/* Mobile viewport containment release marker. */
