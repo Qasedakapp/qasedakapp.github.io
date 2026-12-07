@@ -669,161 +669,30 @@ button.profile-menu-card{cursor:pointer}
 .turnstile-note{text-align:center;margin:4px 0 12px;font-size:12px}
 
 
-/* Qasedak's original continuous ambient soundtrack control */
-@media(max-width:420px){
-
-/* Mobile app viewport and fixed navigation stability */
-html {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
-  -webkit-text-size-adjust: 100%;
-}
-body {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0;
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
-}
-main {
-  width: 100%;
-  max-width: 620px;
-  min-width: 0;
-  margin-inline: auto;
-}
-.bottom-nav {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding-bottom: calc(9px + env(safe-area-inset-bottom));
-  z-index: 100;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  touch-action: manipulation;
-}
-.bottom-nav button {
-  flex: 1 1 0;
-  min-width: 0;
-  touch-action: manipulation;
-}
-/* Qasedak store */
-.store-view{padding-bottom:28px}
-.store-view>h2{margin-bottom:4px}
-.store-section-title{margin:28px 0 12px;color:var(--gold);font-size:17px}
-.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.store-product{min-width:0;margin:12px 0;padding:16px;border:1px solid #9aabc044;border-radius:18px;background:linear-gradient(145deg,#17283aee,#171b2eee);box-shadow:0 12px 30px #02061055}
-.store-grid .store-product{margin:0}
-.store-product-top{display:flex;align-items:center;justify-content:space-between}
-.store-icon{display:inline-block;font-size:26px;color:var(--gold);margin-bottom:7px}
-.store-tag{padding:4px 9px;border:1px solid #d8c58b77;border-radius:30px;color:var(--gold);font-size:10px}
-.store-product h3{margin:4px 0 7px;font-size:15px;color:#f1e7cf}
-.store-product p{margin:6px 0 12px;color:var(--muted);font-size:12px;line-height:1.9}
-.store-prices{display:grid;gap:5px;margin:12px 0;color:#e8d7a8;font-size:12px;font-weight:700}
-.store-buy{margin-top:8px;font-size:12px}
-.store-buy:disabled{opacity:.65;cursor:default}
-.store-footnote{margin:20px 0;padding:12px;border:1px solid #d8c58b33;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.9}
-.bottom-nav button[data-view="shop"]{color:#d8c58b}
-@media(max-width:420px){.store-grid{grid-template-columns:1fr}.store-product{padding:14px}.bottom-nav small{font-size:9px}}
-
-
-/* Installed-app mobile viewport and horizontal overflow guard */
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-  overscroll-behavior-x: none;
-}
-body { min-width: 0; }
-.topbar {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  gap: 8px;
-  padding-inline: clamp(10px, 4vw, 20px);
-}
-.brand { flex: 0 0 auto; }
-.top-actions {
-  min-width: 0;
-  max-width: 100%;
-  flex: 0 1 auto;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-.top-actions .language { white-space: nowrap; }
-main, .view, .view.active { width: 100%; min-width: 0; }
-main { max-width: 620px; }
-#signupTurnstile { max-width: 100%; }
-
-
-/* Strong mobile viewport containment for installed Android PWAs. */
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden !important;
-  overscroll-behavior-x: none;
-}
-body {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0 !important;
-  overflow-x: hidden !important;
-  overscroll-behavior-x: none;
-}
-main, .view, .view.active, .topbar, .top-actions {
-  min-width: 0 !important;
-  max-width: 100%;
-}
-main {
-  width: 100%;
-  margin-inline: auto;
-  padding-inline: clamp(12px, 4vw, 20px);
-}
-.topbar {
-  width: 100%;
-  padding-inline: clamp(10px, 3vw, 16px);
-}
-.top-actions {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-img, video, canvas, iframe {
-  max-width: 100%;
-}
-  max-width: calc(100vw - 16px) !important;
-}
-
-/* Mobile viewport containment release marker. */
-
-/* Ensure the installed app picks up the latest shell. */
-
-.password-toggle{width:auto;margin:3px 0 8px;padding:5px 2px;text-align:right;font-size:12px;color:var(--gold)}
-.password-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px}
-
-.support-panel{margin-top:18px;padding:16px;border:1px solid rgba(135,160,145,.28);border-radius:16px;background:rgba(255,255,255,.035)}
-.support-panel h3{margin-top:0}
-.support-panel input,.support-panel textarea,.support-ticket textarea{width:100%;box-sizing:border-box;margin:7px 0 12px;padding:12px;border:1px solid var(--line,#52645b);border-radius:10px;background:var(--surface,#14231d);color:inherit;font:inherit}
-.support-ticket-list{display:grid;gap:12px;margin-top:14px}
-.support-ticket{padding:14px;border:1px solid rgba(135,160,145,.25);border-radius:12px;overflow-wrap:anywhere}
-.support-ticket small{display:block;opacity:.72;margin:6px 0}
-.support-ticket p{white-space:pre-wrap}
-.support-reply{padding:10px;border-radius:9px;background:rgba(115,170,135,.12)}
-.support-ticket button{margin-top:6px}
-
-#supportOpenButton{position:relative}
-#supportOpenButton.has-unread::after{content:"";display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.18);vertical-align:middle}
-
-
-/* Keep account and language controls aligned in the mobile header. */
-@media(max-width:480px){.topbar{min-height:64px;height:auto;align-items:center;padding-block:8px}.top-actions{flex-wrap:nowrap;align-items:center;gap:6px;min-width:0}.top-actions .language{flex:0 1 auto;min-width:0;padding:6px 8px;font-size:11px;white-space:nowrap}.brand{font-size:19px}}
-
-.support-open-notice{min-height:0;margin:4px 0 0;font-size:11px;line-height:1.7}
+/* App shell sizing and stable navigation */
+html, body { width:100%; max-width:100%; overflow-x:hidden; overscroll-behavior-x:none; -webkit-text-size-adjust:100%; }
+body { min-width:0; min-height:100vh; min-height:100svh; padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+main, .view, .view.active { width:100%; min-width:0; max-width:100%; }
+main { max-width:620px; margin-inline:auto; padding-inline:clamp(12px,4vw,20px); }
+.topbar { width:100%; max-width:100%; min-width:0; min-height:64px; height:auto; display:flex; align-items:center; gap:8px; padding:8px clamp(10px,3vw,16px); }
+.brand { flex:0 0 auto; font-size:19px; }
+.top-actions { display:flex; flex:0 1 auto; min-width:0; max-width:100%; flex-wrap:nowrap; align-items:center; justify-content:flex-end; gap:6px; }
+.top-actions .language { flex:0 1 auto; min-width:0; padding:6px 8px; font-size:11px; white-space:nowrap; }
+.bottom-nav { position:fixed; inset-inline:0; bottom:0; width:100%; max-width:100%; box-sizing:border-box; padding-bottom:calc(9px + env(safe-area-inset-bottom)); z-index:100; transform:translateZ(0); -webkit-transform:translateZ(0); touch-action:manipulation; }
+.bottom-nav button { flex:1 1 0; min-width:0; touch-action:manipulation; }
+img, video, canvas, iframe { max-width:100%; }
+#ambientMusicControls, #ambientMusicToggle, #ambientModeInstrumental, #ambientModeVocal { display:none !important; }
+.support-panel { margin-top:18px; padding:16px; border:1px solid rgba(135,160,145,.28); border-radius:16px; background:rgba(255,255,255,.035); }
+.support-panel h3 { margin-top:0; }
+.support-panel input, .support-panel textarea, .support-ticket textarea { width:100%; box-sizing:border-box; margin:7px 0 12px; padding:12px; border:1px solid var(--line,#52645b); border-radius:10px; background:var(--surface,#14231d); color:inherit; font:inherit; }
+.support-ticket-list { display:grid; gap:12px; margin-top:14px; }
+.support-ticket { padding:14px; border:1px solid rgba(135,160,145,.25); border-radius:12px; overflow-wrap:anywhere; }
+.support-ticket small { display:block; opacity:.72; margin:6px 0; }
+.support-ticket p { white-space:pre-wrap; }
+.support-reply { padding:10px; border-radius:9px; background:rgba(115,170,135,.12); }
+.support-ticket button { margin-top:6px; }
+#supportOpenButton { position:relative; }
+#supportOpenButton.has-unread::after { content:""; display:inline-block; width:9px; height:9px; margin-inline-start:8px; border-radius:50%; background:#ef4444; box-shadow:0 0 0 2px rgba(239,68,68,.18); vertical-align:middle; }
+.support-open-notice { min-height:0; margin:4px 0 0; font-size:11px; line-height:1.7; }
+@media(max-width:480px) { .topbar { min-height:64px; } .top-actions .language { font-size:10px; padding-inline:6px; } }
+@media(max-width:420px) { .store-grid { grid-template-columns:1fr; } .store-product { padding:14px; } .bottom-nav small { font-size:9px; } }
