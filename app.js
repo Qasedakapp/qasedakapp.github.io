@@ -26,33 +26,6 @@
   let activeConnectionId = '';
   let cachedMessages = [];
   let profileAccessMigrationAttempted = false;
-  let turnstileWidgetId = null;
-  let turnstileToken = '';
-
-  function renderSignupTurnstile() {
-    if (!window.turnstile || turnstileWidgetId !== null || !$('#signupTurnstile') || $('#signupPanel').classList.contains('hidden')) return;
-    try {
-      turnstileWidgetId = window.turnstile.render('#signupTurnstile', {
-        sitekey: '0x4AAAAAAGirHZiPkVkD5Z4D',
-        action: 'signup',
-        theme: 'dark',
-        language: language === 'fa' ? 'fa' : 'en',
-        callback: (token) => {
-          turnstileToken = token;
-          setNotice('#authNotice', language === 'fa' ? 'تأیید ضدربات انجام شد؛ حالا می‌توانی حساب بسازی.' : 'Bot check passed. You can create your account.');
-        },
-        'expired-callback': () => { turnstileToken = ''; },
-        'error-callback': () => {
-          turnstileToken = '';
-          setNotice('#authNotice', language === 'fa' ? 'تأیید ضدربات بارگذاری نشد؛ صفحه را تازه‌سازی کن.' : 'Bot verification could not load. Refresh the page.', true);
-        }
-      });
-    } catch (_) {
-      setNotice('#authNotice', language === 'fa' ? 'بارگذاری آزمون ضدربات ممکن نشد؛ صفحه را تازه‌سازی کن.' : 'Could not load bot verification. Refresh the page.', true);
-    }
-  }
-  window.qasedakTurnstileReady = renderSignupTurnstile;
-
   function setNotice(selector, message, isError = false) {
     const element = $(selector);
     if (!element) return;
@@ -465,18 +438,13 @@
       setNotice('#authNotice', language === 'fa' ? 'نام، نام کاربری، ایمیل، گذرواژه و ترجیحات را کامل و درست وارد کن.' : 'Complete the name, username, email, password and preferences correctly.', true);
       return;
     }
-    if (!turnstileToken) {
-      setNotice('#authNotice', language === 'fa' ? 'لطفاً ابتدا تأیید کن که ربات نیستی.' : 'Please complete the bot verification first.', true);
-      return;
-    }
     const signupButton = $('#signupButton');
-    const verifiedTurnstileToken = turnstileToken;
     signupButton.disabled = true;
     try {
       setNotice('#authNotice', language === 'fa' ? 'در حال ساخت حساب...' : 'Creating account...');
       const registration = await functions.createExecution({
         functionId: 'qasedak-core',
-        body: JSON.stringify({ action: 'register', displayName, username, email, password, birthDate, gender, interestedGender, adultDeclaration, website: $('#signupWebsite').value, turnstileToken: verifiedTurnstileToken }),
+        body: JSON.stringify({ action: 'register', displayName, username, email, password, birthDate, gender, interestedGender, adultDeclaration, website: $('#signupWebsite').value }),
         async: false,
         headers: { 'content-type': 'application/json' }
       });
@@ -497,10 +465,6 @@
       setNotice('#authNotice', explainError(error), true);
     } finally {
       signupButton.disabled = false;
-      turnstileToken = '';
-      if (window.turnstile && turnstileWidgetId !== null) {
-        try { window.turnstile.reset(turnstileWidgetId); } catch (_) {}
-      }
     }
   }
 
@@ -1552,7 +1516,7 @@
   $('#loginButton').addEventListener('click', login);
   $('#emailLoginButton').addEventListener('click', loginWithEmail);
   $('#showEmailLoginButton').addEventListener('click', () => $('#emailLoginPanel').classList.toggle('hidden'));
-  $('#showSignupButton').addEventListener('click', () => { $('#loginPanel').classList.add('hidden'); $('#signupPanel').classList.remove('hidden'); renderSignupTurnstile(); });
+  $('#showSignupButton').addEventListener('click', () => { $('#loginPanel').classList.add('hidden'); $('#signupPanel').classList.remove('hidden'); });
   $('#showLoginButton').addEventListener('click', () => { $('#signupPanel').classList.add('hidden'); $('#loginPanel').classList.remove('hidden'); });
   $('#logoutButton').addEventListener('click', logout);
   $('#verifyButton').addEventListener('click', resendVerification);
@@ -1588,7 +1552,6 @@
 
 
   applyLanguage();
-  renderSignupTurnstile();
   updateAccountUI();
   processVerificationLink();
   refreshSession();
