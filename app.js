@@ -1559,6 +1559,7 @@
       catch {}
     }
   });
+  $('#supportSignupButton').addEventListener('click', () => $('#supportGuestButton').click());
   $('#supportGuestButton').addEventListener('click', () => {
     setNotice('#supportGuestNotice', language === 'fa'
       ? 'برای ثبت و پیگیری امن درخواست، ابتدا وارد حساب تأییدشده‌ات شو؛ سپس از پروفایل ← تنظیمات حساب ← تماس با پشتیبانی استفاده کن.'
