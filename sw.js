@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v38-age-validation-utc';
+const CACHE = 'qasedak-v39-pwa-refresh';
 const FILES = [
   './',
   './index.html',
@@ -28,8 +28,25 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  const sameOrigin = new URL(event.request.url).origin === self.location.origin;
-  if (!sameOrigin) return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Always revalidate the app shell and registration code in installed PWAs.
+  const isCritical = event.request.mode === 'navigate'
+    || /\/app\.js(?:$|\?)/.test(url.pathname + url.search)
+    || url.pathname.endsWith('/index.html');
+
+  if (isCritical) {
+    event.respondWith(
+      fetch(new Request(event.request, { cache: 'no-store' }))
+        .then(response => response)
+        .catch(() => caches.match(event.request).then(cached =>
+          cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())
+        ))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(event.request).then(response => {
       if (response && response.ok) {
