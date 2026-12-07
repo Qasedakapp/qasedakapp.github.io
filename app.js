@@ -536,8 +536,10 @@
       const isAdmin = result.isAdmin === true;
       const panel = isAdmin ? $('#supportAdminPanel') : $('#supportPanel');
       const isOpen = panel && !panel.classList.contains('hidden');
+      // Polling is only for the unread indicator. Never rebuild ticket cards
+      // during background polling, because that would destroy an admin's
+      // in-progress reply textarea. Ticket lists refresh on open/manual refresh.
       updateSupportUnreadDot(result.rows || [], isAdmin, isOpen);
-      if (isOpen) renderSupportTickets(result.rows || [], isAdmin ? '#supportAdminTicketList' : '#supportTicketList', isAdmin);
     } catch (_) {}
   }
 
