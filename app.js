@@ -562,6 +562,7 @@
       setupRealtime();
       await loadMessages();
       await loadCoreState();
+      await checkSupportUnread();
       setNotice('#authNotice', language === 'fa' ? 'خوش برگشتی!' : 'Welcome back!');
     } else {
       setNotice('#authNotice', language === 'fa' ? 'ایمیلت هنوز تأیید نشده؛ از دکمهٔ ارسال دوبارهٔ ایمیل تأیید استفاده کن.' : 'Your email is not verified yet. Use Resend verification email.', true);
