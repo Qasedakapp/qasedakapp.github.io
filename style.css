@@ -670,10 +670,7 @@ button.profile-menu-card{cursor:pointer}
 
 
 /* Qasedak's original continuous ambient soundtrack control */
-.ambient-music-toggle{border-color:#bca36b88!important;color:#f0d9a2!important;background:linear-gradient(135deg,#182b2a,#241d32)!important;white-space:nowrap;font-size:11px;box-shadow:0 0 16px #bca36b18}
-.ambient-music-toggle[aria-pressed="false"]{opacity:.78}
-@media(max-width:420px){.ambient-music-toggle{padding:7px 9px;font-size:10px}}
-
+@media(max-width:420px){
 
 /* Mobile app viewport and fixed navigation stability */
 html {
@@ -802,7 +799,6 @@ main {
 img, video, canvas, iframe {
   max-width: 100%;
 }
-#ambientMusicControls.ambient-music-controls {
   max-width: calc(100vw - 16px) !important;
 }
 
@@ -826,4 +822,8 @@ img, video, canvas, iframe {
 #supportOpenButton{position:relative}
 #supportOpenButton.has-unread::after{content:"";display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.18);vertical-align:middle}
 
-.music-coming-soon{opacity:.72;cursor:default;pointer-events:none}
+
+/* Keep account and language controls aligned in the mobile header. */
+@media(max-width:480px){.topbar{min-height:64px;height:auto;align-items:center;padding-block:8px}.top-actions{flex-wrap:nowrap;align-items:center;gap:6px;min-width:0}.top-actions .language{flex:0 1 auto;min-width:0;padding:6px 8px;font-size:11px;white-space:nowrap}.brand{font-size:19px}}
+
+.support-open-notice{min-height:0;margin:4px 0 0;font-size:11px;line-height:1.7}
