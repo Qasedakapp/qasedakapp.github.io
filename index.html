@@ -241,15 +241,17 @@
             <button id="profileLogoutShortcut" type="button" data-fa="خروج از حساب" data-en="Sign out">خروج از حساب</button>
             <button id="supportOpenButton" type="button" data-fa="تماس با پشتیبانی" data-en="Contact support">تماس با پشتیبانی</button>
             <section id="supportPanel" class="support-panel hidden">
-              <h3 data-fa="درخواست پشتیبانی" data-en="Contact support">درخواست پشتیبانی</h3>
-              <label for="supportSubject" data-fa="موضوع" data-en="Subject">موضوع</label>
-              <input id="supportSubject" maxlength="100" placeholder="موضوع درخواست">
-              <label for="supportMessage" data-fa="پیام" data-en="Message">پیام</label>
-              <textarea id="supportMessage" rows="4" maxlength="3000" placeholder="مشکل یا درخواستت را بنویس..."></textarea>
-              <button id="supportSendButton" class="primary" type="button" data-fa="ارسال درخواست" data-en="Send request">ارسال درخواست</button>
-              <button id="supportRefreshButton" class="text-button" type="button" data-fa="به‌روزرسانی پیام‌ها" data-en="Refresh messages">به‌روزرسانی پیام‌ها</button>
-              <p id="supportNotice" class="notice" role="status"></p>
-              <div id="supportTicketList" class="support-ticket-list"></div>
+              <div id="supportUserForm">
+                <h3 data-fa="درخواست پشتیبانی" data-en="Contact support">درخواست پشتیبانی</h3>
+                <label for="supportSubject" data-fa="موضوع" data-en="Subject">موضوع</label>
+                <input id="supportSubject" maxlength="100" placeholder="موضوع درخواست">
+                <label for="supportMessage" data-fa="پیام" data-en="Message">پیام</label>
+                <textarea id="supportMessage" rows="4" maxlength="3000" placeholder="مشکل یا درخواستت را بنویس..."></textarea>
+                <button id="supportSendButton" class="primary" type="button" data-fa="ارسال درخواست" data-en="Send request">ارسال درخواست</button>
+                <button id="supportRefreshButton" class="text-button" type="button" data-fa="به‌روزرسانی پیام‌ها" data-en="Refresh messages">به‌روزرسانی پیام‌ها</button>
+                <p id="supportNotice" class="notice" role="status"></p>
+                <div id="supportTicketList" class="support-ticket-list"></div>
+              </div>
             </section>
             <section id="supportAdminPanel" class="support-panel hidden">
               <h3 data-fa="پنل مدیریت پشتیبانی" data-en="Support admin panel">پنل مدیریت پشتیبانی</h3>
@@ -439,6 +441,6 @@
   </nav>
   <div id="avatarLightbox" class="avatar-lightbox hidden" role="dialog" aria-modal="true" aria-label="Profile photo"><button id="avatarLightboxClose" class="avatar-lightbox-close" type="button" aria-label="Close">×</button><img id="avatarLightboxImage" alt="Profile photo" draggable="false"><div class="avatar-lightbox-controls" role="group" aria-label="Photo zoom controls"><button id="avatarZoomOut" type="button" aria-label="Zoom out">−</button><button id="avatarZoomReset" type="button" aria-label="Reset zoom">۱×</button><button id="avatarZoomIn" type="button" aria-label="Zoom in">+</button></div></div>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="app.js?v=20261207-66"></script>
+  <script src="app.js?v=20261207-67"></script>
 </body>
 </html>
