@@ -1434,6 +1434,7 @@
   };
   const openProfileBackgroundLightbox = (choice) => {
     previewedBackground = choice.dataset.profileBg || 'custom';
+    $('#profileBackgroundLightboxSelect').classList.toggle('hidden', previewedBackground === 'custom');
     profileBackgroundLightboxPreview.className = 'profile-background-lightbox-preview ' + [...choice.classList].filter(name => name.startsWith('bg-')).join(' ');
     const card = document.querySelector('.profile-summary-card');
     if (previewedBackground === 'custom' && card) {
@@ -1528,6 +1529,13 @@
     const choice = document.querySelector('[data-profile-bg="' + previewedBackground + '"]');
     if (choice) await saveProfileBackgroundChoice(choice);
   });
+  const profileSummaryCardForPreview = document.querySelector('.profile-summary-card');
+  if (profileSummaryCardForPreview) {
+    profileSummaryCardForPreview.addEventListener('click', event => {
+      if (event.target !== profileSummaryCardForPreview || !currentPrefs.profileBackgroundFileId) return;
+      openProfileBackgroundLightbox({ dataset: { profileBg: 'custom' }, classList: [] });
+    });
+  }
   $('#profileBackgroundLightboxClose').addEventListener('click', closeProfileBackgroundLightbox);
   profileBackgroundLightbox.addEventListener('click', event => { if (event.target === profileBackgroundLightbox) closeProfileBackgroundLightbox(); });
   $('#profileWalletShortcut').addEventListener('click', () => {
