@@ -767,11 +767,7 @@ img, video, canvas, iframe { max-width:100%; }
     radial-gradient(ellipse at 50% 105%,#d7a45a 0 5%,transparent 48%),
     linear-gradient(145deg,#102c48 0%,#1b5472 42%,#c06a39 100%);
 }
-.profile-background-choice.bg-ronaldo::after{
-  content:"⚽  ↗";
-  position:absolute;top:18%;left:18%;font-size:clamp(22px,6vw,34px);color:#fff3d4;
-  text-shadow:0 3px 12px #07111f;transform:rotate(-22deg)
-}
+.profile-background-choice.bg-ronaldo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020712c9,transparent 75%);pointer-events:none}
 .gallery-background-choice{
   border:1px dashed #d8c58b99;
   background:linear-gradient(145deg,#263f34,#17251f 55%,#35415a);
@@ -781,3 +777,6 @@ img, video, canvas, iframe { max-width:100%; }
 .profile-background-lightbox.hidden{display:none}
 .profile-background-lightbox-preview{width:min(94vw,1000px);height:min(78vh,700px);border:1px solid #ffffff55;border-radius:18px;box-shadow:0 20px 70px #000b;background-size:cover;background-position:center}
 @media(max-width:420px){.profile-background-choice{min-height:112px}}
+
+.ronaldo-kick-art{position:absolute;inset:2% 5% 14%;width:90%;height:82%;overflow:visible;filter:drop-shadow(0 3px 8px #07111f99)}
+.profile-background-choice.bg-ronaldo span{z-index:3}
