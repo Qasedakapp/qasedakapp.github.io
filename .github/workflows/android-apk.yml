@@ -39,6 +39,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Install Android launcher image tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
       - name: Install dependencies
         run: npm install
 
