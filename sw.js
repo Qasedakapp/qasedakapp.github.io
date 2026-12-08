@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v48-usage-guide';
+const CACHE = 'qasedak-v49-usage-guide';
 const FILES = [
   './',
   './index.html',
