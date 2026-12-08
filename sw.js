@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v47-mobile-header-fix';
+const CACHE = 'qasedak-v48-usage-guide';
 const FILES = [
   './',
   './index.html',
