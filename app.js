@@ -1425,20 +1425,40 @@
   const profileBackgroundPanel = $('#profileBackgroundPanel');
   const profileBackgroundLightbox = $('#profileBackgroundLightbox');
   const profileBackgroundLightboxPreview = $('#profileBackgroundLightboxPreview');
+  let previewedBackground = '';
   const closeProfileBackgroundLightbox = () => {
     profileBackgroundLightbox.classList.add('hidden');
     profileBackgroundLightboxPreview.className = 'profile-background-lightbox-preview';
     profileBackgroundLightboxPreview.style.removeProperty('background-image');
+    previewedBackground = '';
   };
   const openProfileBackgroundLightbox = (choice) => {
+    previewedBackground = choice.dataset.profileBg || 'custom';
     profileBackgroundLightboxPreview.className = 'profile-background-lightbox-preview ' + [...choice.classList].filter(name => name.startsWith('bg-')).join(' ');
     const card = document.querySelector('.profile-summary-card');
-    if (choice.dataset.profileBg === 'custom' && card) {
+    if (previewedBackground === 'custom' && card) {
       profileBackgroundLightboxPreview.style.backgroundImage = card.style.backgroundImage;
       profileBackgroundLightboxPreview.style.backgroundSize = 'cover';
       profileBackgroundLightboxPreview.style.backgroundPosition = 'center';
     }
     profileBackgroundLightbox.classList.remove('hidden');
+  };
+  const saveProfileBackgroundChoice = async (choice) => {
+    if (!currentUser || !currentProfile || !choice) return;
+    const nextBackground = normalizeProfileBackground(choice.dataset.profileBg);
+    choice.disabled = true;
+    const previousId = currentPrefs.profileBackgroundFileId || '';
+    try {
+      await account.updatePrefs({ ...currentPrefs, profileBackground: nextBackground, profileBackgroundFileId: '' });
+      currentPrefs = { ...currentPrefs, profileBackground: nextBackground, profileBackgroundFileId: '' };
+      updateAccountUI();
+      document.querySelectorAll('[data-profile-bg]').forEach(item => item.classList.toggle('selected', item === choice));
+      setNotice('#profileBackgroundNotice', language === 'fa' ? 'پس‌زمینه پروفایل ذخیره شد.' : 'Profile background saved.');
+      if (previousId) { try { await storage.deleteFile({ bucketId: MEDIA_BUCKET_ID, fileId: previousId }); } catch {} }
+      closeProfileBackgroundLightbox();
+    } catch (error) {
+      setNotice('#profileBackgroundNotice', explainError(error), true);
+    } finally { choice.disabled = false; }
   };
   $('#profileBackgroundShortcut').addEventListener('click', () => {
     if (!currentUser || !currentProfile) return;
@@ -1499,31 +1519,15 @@
     }
   });
   document.querySelectorAll('[data-profile-bg]').forEach(choice => {
-    choice.addEventListener('click', async () => {
+    choice.addEventListener('click', () => {
       if (!currentUser || !currentProfile) return;
-      if (choice.dataset.profileBg === 'ronaldo') openProfileBackgroundLightbox(choice);
-      const nextBackground = normalizeProfileBackground(choice.dataset.profileBg);
-      choice.disabled = true;
-      const previousId = currentPrefs.profileBackgroundFileId || '';
-      try {
-        await account.updatePrefs({ ...currentPrefs, profileBackground: nextBackground, profileBackgroundFileId: '' });
-        currentPrefs = { ...currentPrefs, profileBackground: nextBackground, profileBackgroundFileId: '' };
-        updateAccountUI();
-        document.querySelectorAll('[data-profile-bg]').forEach(item => item.classList.toggle('selected', item === choice));
-        setNotice('#profileBackgroundNotice', language === 'fa' ? 'پس‌زمینه پروفایل ذخیره شد.' : 'Profile background saved.');
-        if (previousId) { try { await storage.deleteFile({ bucketId: MEDIA_BUCKET_ID, fileId: previousId }); } catch {} }
-      } catch (error) {
-        setNotice('#profileBackgroundNotice', explainError(error), true);
-      } finally { choice.disabled = false; }
+      openProfileBackgroundLightbox(choice);
     });
   });
-  document.querySelectorAll('[data-profile-bg]').forEach(choice => {
-    choice.addEventListener('contextmenu', event => { event.preventDefault(); openProfileBackgroundLightbox(choice); });
+  $('#profileBackgroundLightboxSelect').addEventListener('click', async () => {
+    const choice = document.querySelector('[data-profile-bg="' + previewedBackground + '"]');
+    if (choice) await saveProfileBackgroundChoice(choice);
   });
-  document.querySelectorAll('[data-profile-bg]').forEach(choice => {
-    choice.addEventListener('dblclick', () => openProfileBackgroundLightbox(choice));
-  });
-  $('#profileBackgroundGalleryButton').addEventListener('contextmenu', event => { event.preventDefault(); openProfileBackgroundLightbox({classList:['bg-aurora'],dataset:{profileBg:'custom'}}); });
   $('#profileBackgroundLightboxClose').addEventListener('click', closeProfileBackgroundLightbox);
   profileBackgroundLightbox.addEventListener('click', event => { if (event.target === profileBackgroundLightbox) closeProfileBackgroundLightbox(); });
   $('#profileWalletShortcut').addEventListener('click', () => {
