@@ -890,7 +890,7 @@
 
   async function uploadChatMedia(file, mediaType, durationSeconds = 0) {
     if (!activeConnectionId || !currentUser) throw new Error(language === 'fa' ? 'ابتدا یک گفت‌وگوی فعال را باز کن.' : 'Open an active conversation first.');
-    if (!file || file.size > 50000000) throw new Error(language === 'fa' ? 'حجم هر فایل باید حداکثر ۵۰ مگابایت باشد.' : 'Each file must be 50 MB or smaller.');
+    if (!file || (mediaType === 'video' && file.size > 50000000)) throw new Error(language === 'fa' ? 'حجم هر ویدئو باید حداکثر ۵۰ مگابایت باشد.' : 'Each video must be 50 MB or smaller.');
     if (mediaType === 'video' && (!durationSeconds || durationSeconds > 60)) throw new Error(language === 'fa' ? 'مدت ویدئو باید حداکثر ۶۰ ثانیه باشد.' : 'Videos must be 60 seconds or shorter.');
     const normalizedMime = String(file.type || '').split(';')[0].trim().toLowerCase();
     const allowed = mediaType === 'photo' ? /^image\/(jpeg|png|webp)$/ :
@@ -977,7 +977,7 @@
       for (const file of files) {
         const type = file.type.startsWith('image/') ? 'photo' : file.type.startsWith('video/') ? 'video' : 'audio';
         const duration = type === 'video' || type === 'audio' ? await getMediaDuration(file) : 0;
-        if (file.size > 50000000) throw new Error(language === 'fa' ? 'حجم هر فایل باید حداکثر ۵۰ مگابایت باشد.' : 'Each file must be 50 MB or smaller.');
+        if (type === 'video' && file.size > 50000000) throw new Error(language === 'fa' ? 'حجم هر ویدئو باید حداکثر ۵۰ مگابایت باشد.' : 'Each video must be 50 MB or smaller.');
         if (type === 'video' && (!duration || duration > 60)) throw new Error(language === 'fa' ? 'مدت ویدئو باید حداکثر ۶۰ ثانیه باشد.' : 'Videos must be 60 seconds or shorter.');
         pendingMedia.push({ file, type, duration, previewUrl: URL.createObjectURL(file) });
       }
