@@ -744,3 +744,13 @@ img, video, canvas, iframe { max-width:100%; }
   .top-actions { gap: 6px; }
   .top-actions .language { padding-inline: 5px; font-size: 10px; }
 }
+
+
+/* Usage guide */
+.guide-intro{margin:8px 0 18px;color:var(--muted);line-height:1.9;text-align:center}
+.guide-card{display:flex;align-items:flex-start;gap:13px;margin:12px 0;padding:15px;border:1px solid rgba(135,160,145,.28);border-radius:16px;background:rgba(255,255,255,.035)}
+.guide-card>span{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(205,174,105,.16);color:#e4c47d;font-weight:800}
+.guide-card h3{margin:0 0 6px;font-size:16px}
+.guide-card p{margin:0;color:var(--muted);font-size:13px;line-height:2}
+.guide-home-link{margin-top:12px;text-align:center}
+#guideView>.secondary{margin:16px 0 24px}
