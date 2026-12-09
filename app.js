@@ -498,14 +498,17 @@
     return token.jwt;
   }
 
-  async function requestSupportPayment(amountValue, button) {
-    const amountToman = Number(amountValue);
-    if (!Number.isSafeInteger(amountToman) || amountToman < 20000) {
+  async function requestSupportPayment(amountValue, button, inputUnit = 'toman') {
+    const enteredAmount = Number(amountValue);
+    const amountRial = inputUnit === 'rial' ? enteredAmount : enteredAmount * 10;
+    if (!Number.isSafeInteger(enteredAmount) || !Number.isSafeInteger(amountRial)
+      || amountRial < 200000 || amountRial % 10 !== 0) {
       setNotice('#donationNotice', language === 'fa'
-        ? 'حداقل مبلغ حمایت ۲۰٬۰۰۰ تومان است.'
-        : 'The minimum support amount is 20,000 toman.', true);
+        ? 'حداقل مبلغ حمایت ۲۰۰٬۰۰۰ ریال است؛ مبلغ را به ریال و مضرب ۱۰ وارد کن.'
+        : 'The minimum support is 200,000 rials. Enter rials in multiples of 10.', true);
       return;
     }
+    const amountToman = amountRial / 10;
     if (button) button.disabled = true;
     setNotice('#donationNotice', language === 'fa' ? 'در حال ساخت لینک امن پرداخت...' : 'Creating a secure payment link...');
     try {
@@ -514,7 +517,7 @@
       const response = await fetch(SUPPORT_API_BASE + '/api/payexa/support/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Appwrite-JWT': jwt },
-        body: JSON.stringify({ amountToman })
+        body: JSON.stringify({ amountRial })
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload.ok) throw new Error(payload.error || ('Payment service returned HTTP ' + response.status));
@@ -1667,7 +1670,7 @@
     button.addEventListener('click', () => requestSupportPayment(button.dataset.supportAmount, button));
   });
   $('#donationCustomButton').addEventListener('click', () => {
-    requestSupportPayment($('#donationCustomAmount').value, $('#donationCustomButton'));
+    requestSupportPayment($('#donationCustomAmount').value, $('#donationCustomButton'), 'rial');
   });
   $('#donationVerifyButton').addEventListener('click', verifySupportPayment);
   activeSupportPaymentId = sessionStorage.getItem('qasedak_support_payment_id') || '';
