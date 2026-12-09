@@ -837,3 +837,20 @@ img, video, canvas, iframe { max-width:100%; }
 .blocked-user-row>span{min-width:0;overflow-wrap:anywhere}
 .blocked-user-row button{flex:0 0 auto}
 @media(max-width:380px){.chat-room-top{gap:5px}.chat-block-button{padding:7px 8px;font-size:10px}}
+
+
+/* Multi-select and batch message deletion */
+.message-bulk-controls{display:grid;gap:9px;margin:10px 0}
+.message-selection-toggle{justify-self:start;min-height:36px;padding:7px 12px;font-size:12px}
+.message-bulk-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px;border:1px solid var(--line,#52645b);border-radius:13px;background:rgba(255,255,255,.045)}
+.message-bulk-toolbar.hidden{display:none!important}
+.message-select-all,.message-bulk-toolbar .delete-both-option{display:inline-flex;align-items:center;gap:7px;font-size:12px}
+.message-select-all input,.message-bulk-toolbar .delete-both-option input{width:17px;height:17px;accent-color:#c9ae70}
+.message-selection-count{font-size:12px;color:var(--muted);margin-inline:auto}
+.message-delete:disabled{opacity:.45;cursor:not-allowed}
+.message-select-control{position:absolute;inset-block-start:9px;inset-inline-start:9px;z-index:3;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#101a16dd;border:1px solid #d5c18b88}
+.message-select-control input{width:18px;height:18px;accent-color:#c9ae70}
+.message-card{position:relative}
+.message-card.message-selectable{padding-inline-start:46px}
+.message-card.message-selectable.message-incoming{padding-inline-start:46px}
+@media(max-width:480px){.message-bulk-toolbar{gap:8px}.message-selection-count{margin-inline:0;width:100%}.message-bulk-toolbar #messageDeleteSelectedButton{flex:1}}
