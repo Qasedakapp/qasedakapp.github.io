@@ -810,3 +810,15 @@ img, video, canvas, iframe { max-width:100%; }
 #donationPayLink.hidden{display:none}
 #donationVerifyButton{margin:5px 0}
 @media(max-width:420px){.donation-custom-row{grid-template-columns:1fr}.donation-custom-row label{grid-column:auto}.donation-custom-row button{width:100%}}
+
+/* One-tap jump to the newest message in long conversations. */
+.chat-jump-latest{
+  position:fixed;inset-inline-end:18px;bottom:calc(148px + env(safe-area-inset-bottom));
+  z-index:8;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 15px;border:1px solid #e2c78e88;border-radius:999px;
+  background:linear-gradient(135deg,#e8d5a5,#c8b77d);color:#142019;
+  box-shadow:0 8px 26px #02061088;font:inherit;font-size:12px;font-weight:800;
+}
+.chat-jump-latest:active{transform:translateY(1px)}
+.chat-jump-latest.hidden{display:none!important}
+@media(min-width:700px){.chat-jump-latest{inset-inline-end:max(24px,calc((100vw - 620px)/2));}}
