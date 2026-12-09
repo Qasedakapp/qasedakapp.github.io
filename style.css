@@ -822,3 +822,18 @@ img, video, canvas, iframe { max-width:100%; }
 .chat-jump-latest:active{transform:translateY(1px)}
 .chat-jump-latest.hidden{display:none!important}
 @media(min-width:700px){.chat-jump-latest{inset-inline-end:max(24px,calc((100vw - 620px)/2));}}
+
+
+/* Chat block and unblock controls */
+.chat-room-top{gap:8px}
+.chat-block-button{flex:0 0 auto;max-width:132px;padding:8px 11px;border:1px solid #b8757580;border-radius:11px;background:#6c343433;color:#f0bcbc;font:inherit;font-size:11px;font-weight:700}
+.chat-block-button:disabled{opacity:.55;cursor:not-allowed}
+.blocked-users-toggle{margin-top:18px}
+.blocked-users-panel{margin:12px 0 24px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#1b2922}
+.blocked-users-panel h3{margin:0 0 10px;font-size:15px}
+.blocked-users-list{display:grid;gap:8px}
+.blocked-user-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:12px}
+.blocked-user-row:last-child{border-bottom:0}
+.blocked-user-row>span{min-width:0;overflow-wrap:anywhere}
+.blocked-user-row button{flex:0 0 auto}
+@media(max-width:380px){.chat-room-top{gap:5px}.chat-block-button{padding:7px 8px;font-size:10px}}
