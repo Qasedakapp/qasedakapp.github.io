@@ -12,7 +12,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://fra.cloud.appwrite.io wss://fra.cloud.appwrite.io https://gapmate-violet.onrender.com; img-src 'self' data: blob: https://fra.cloud.appwrite.io; media-src 'self' blob: https://fra.cloud.appwrite.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261209-17">
+  <link rel="stylesheet" href="style.css?v=20261210-18">
   <title>قاصدک | Dandelion</title>
 </head>
 <body>
@@ -357,6 +357,7 @@
           <span class="chat-lock" title="ارتباط تأییدشده">✧</span>
         </div>
         <div id="chatThread" class="chat-thread"><p class="empty">پیامی در این گفت‌وگو نیست؛ اولین پیام را تو بفرست.</p></div>
+        <button id="jumpToLatestButton" class="chat-jump-latest hidden" type="button" aria-label="رفتن به آخرین پیام" title="رفتن به آخرین پیام" data-fa="↓ آخرین پیام" data-en="↓ Latest message">↓ آخرین پیام</button>
         <div class="chat-compose">
           <textarea id="chatInput" maxlength="500" rows="1" placeholder="پیامت را اینجا بنویس..."></textarea>
           <div class="chat-compose-bottom"><span class="counter"><span id="chatCharCount">0</span>/500</span><div class="chat-media-actions"><button id="chatMediaButton" class="chat-tool" type="button" aria-label="افزودن عکس یا فیلم">＋</button><button id="chatVideoButton" class="chat-tool" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto;min-height:40px;white-space:nowrap;position:relative;z-index:5" type="button" data-fa="🎬 ویدئو" data-en="🎬 Video">🎬 ویدئو</button><button id="chatMusicButton" class="chat-tool" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto;min-height:36px;white-space:nowrap" type="button" data-fa="🎵 موسیقی" data-en="🎵 Music">🎵 موسیقی</button><button id="voiceRecordButton" class="chat-tool" type="button" data-fa="🎙 ضبط صدا" data-en="🎙 Record voice">🎙 ضبط صدا</button><button id="chatSendButton" class="primary chat-send" type="button" data-fa="ارسال" data-en="Send">ارسال</button></div></div>
