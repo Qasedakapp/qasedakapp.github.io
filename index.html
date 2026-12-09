@@ -358,6 +358,15 @@
           </button>
           <button id="chatBlockButton" class="chat-block-button" type="button" data-fa="مسدود کردن" data-en="Block">مسدود کردن</button>
         </div>
+        <div class="message-bulk-controls">
+          <button id="messageSelectionToggle" class="secondary message-selection-toggle" type="button" data-fa="انتخاب پیام‌ها" data-en="Select messages">انتخاب پیام‌ها</button>
+          <div id="messageBulkToolbar" class="message-bulk-toolbar hidden">
+            <label class="message-select-all"><input id="messageSelectAll" type="checkbox"><span data-fa="انتخاب همه" data-en="Select all">انتخاب همه</span></label>
+            <label class="delete-both-option"><input id="messageDeleteBoth" type="checkbox"><span data-fa="حذف برای هر دو نفر" data-en="Delete for both people">حذف برای هر دو نفر</span></label>
+            <span id="messageSelectionCount" class="message-selection-count">۰ پیام انتخاب شده</span>
+            <button id="messageDeleteSelectedButton" class="message-delete" type="button" disabled data-fa="حذف انتخاب‌شده‌ها" data-en="Delete selected">حذف انتخاب‌شده‌ها</button>
+          </div>
+        </div>
         <div id="chatThread" class="chat-thread"><p class="empty">پیامی در این گفت‌وگو نیست؛ اولین پیام را تو بفرست.</p></div>
         <button id="jumpToLatestButton" class="chat-jump-latest hidden" type="button" aria-label="رفتن به آخرین پیام" title="رفتن به آخرین پیام" data-fa="↓ آخرین پیام" data-en="↓ Latest message">↓ آخرین پیام</button>
         <div class="chat-compose">
