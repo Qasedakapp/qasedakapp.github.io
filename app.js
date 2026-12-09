@@ -1672,6 +1672,10 @@
   $('#donationCustomButton').addEventListener('click', () => {
     requestSupportPayment($('#donationCustomAmount').value, $('#donationCustomButton'), 'rial');
   });
+  $('#donationCustomCancelButton').addEventListener('click', () => {
+    $('#donationCustomAmount').value = '';
+    setNotice('#donationNotice', language === 'fa' ? 'درخواست مبلغ دلخواه لغو شد.' : 'Custom amount entry cancelled.');
+  });
   $('#donationVerifyButton').addEventListener('click', verifySupportPayment);
   activeSupportPaymentId = sessionStorage.getItem('qasedak_support_payment_id') || '';
   if (activeSupportPaymentId) {
