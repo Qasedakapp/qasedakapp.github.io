@@ -780,3 +780,12 @@ img, video, canvas, iframe { max-width:100%; }
 
 .ronaldo-kick-art{position:absolute;inset:2% 5% 14%;width:90%;height:82%;overflow:visible;filter:drop-shadow(0 3px 8px #07111f99)}
 .profile-background-choice.bg-ronaldo span{z-index:3}
+
+
+/* Qasedak voluntary support home message */
+.support-callout{max-width:620px;margin:22px auto 10px;padding:16px 18px;border:1px solid rgba(205,174,105,.38);border-radius:18px;background:linear-gradient(135deg,rgba(205,174,105,.10),rgba(115,150,125,.08));text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.10)}
+.support-callout h2{margin:0 0 8px;color:var(--text,#f2e8d2);font-size:clamp(18px,4.5vw,22px);line-height:1.6}
+.support-callout p{margin:0;color:var(--muted,#c5cfc8);font-size:13px;line-height:2}
+.member-home{min-height:42vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 16px}
+.member-home h1{font-size:clamp(22px,6vw,30px);line-height:1.7;margin:0 0 12px}
+.member-home p{margin:0;color:var(--muted,#c5cfc8);font-size:16px}
