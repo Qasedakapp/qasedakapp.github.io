@@ -1277,6 +1277,61 @@
     window.setTimeout(updateJumpToLatestButton, smooth ? 350 : 0);
   }
 
+  let messageSelectionMode = false;
+  let selectedMessageIds = new Set();
+
+  function updateMessageSelectionToolbar() {
+    const toolbar = $('#messageBulkToolbar');
+    if (!toolbar) return;
+    toolbar.classList.toggle('hidden', !messageSelectionMode);
+    const count = selectedMessageIds.size;
+    $('#messageSelectionCount').textContent = language === 'fa' ? count + ' پیام انتخاب شده' : count + ' selected';
+    $('#messageSelectAll').checked = Boolean(cachedMessages.length) && cachedMessages.every(m => selectedMessageIds.has(m.$id));
+    $('#messageDeleteSelectedButton').disabled = count === 0;
+  }
+
+  async function deleteSelectedMessages() {
+    if (!selectedMessageIds.size || !currentUser) return;
+    const ids = [...selectedMessageIds];
+    const deleteForBoth = $('#messageDeleteBoth').checked;
+    const prompt = deleteForBoth
+      ? (language === 'fa' ? ids.length + ' پیام برای هر دو نفر حذف شود؟ این کار برگشت‌پذیر نیست.' : 'Delete ' + ids.length + ' messages for both people? This cannot be undone.')
+      : (language === 'fa' ? ids.length + ' پیام فقط از گفت‌وگوی خودت پنهان شود؟ طرف مقابل همچنان آن‌ها را می‌بیند.' : 'Hide ' + ids.length + ' messages only from your chat? The other person will still see them.');
+    if (!window.confirm(prompt)) return;
+    const button = $('#messageDeleteSelectedButton');
+    button.disabled = true;
+    try {
+      if (deleteForBoth) {
+        let deleted = 0;
+        for (const messageId of ids) {
+          await callCore('deleteMessage', { messageId });
+          deleted++;
+          $('#messageSelectionCount').textContent = language === 'fa'
+            ? 'در حال حذف ' + deleted + ' از ' + ids.length
+            : 'Deleting ' + deleted + ' of ' + ids.length;
+        }
+      } else {
+        const key = 'q_hidden_messages_' + currentUser.$id;
+        let hidden = [];
+        try { hidden = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+        const merged = new Set(hidden);
+        ids.forEach(id => merged.add(id));
+        localStorage.setItem(key, JSON.stringify([...merged]));
+      }
+      selectedMessageIds.clear();
+      messageSelectionMode = false;
+      $('#messageDeleteBoth').checked = false;
+      await loadMessages();
+      updateMessageSelectionToolbar();
+      setNotice('#chatNotice', language === 'fa' ? ids.length + ' پیام حذف شد.' : ids.length + ' messages deleted.');
+    } catch (error) {
+      setNotice('#chatNotice', explainError(error), true);
+      button.disabled = false;
+      await loadMessages();
+      updateMessageSelectionToolbar();
+    }
+  }
+
   function renderMessages(rows) {
     const previousThread = $('#chatThread');
     const shouldFollowLatest = !previousThread?.lastElementChild || previousThread.lastElementChild.getBoundingClientRect().bottom <= window.innerHeight + 80;
@@ -1324,6 +1379,22 @@
     visibleRows.forEach((message) => {
       const card = document.createElement('article');
       card.className = 'message-card ' + (message.senderId === currentUser.$id ? 'message-outgoing' : 'message-incoming');
+      if (messageSelectionMode) {
+        card.classList.add('message-selectable');
+        const selectLabel = document.createElement('label');
+        selectLabel.className = 'message-select-control';
+        selectLabel.setAttribute('aria-label', language === 'fa' ? 'انتخاب پیام' : 'Select message');
+        const selectBox = document.createElement('input');
+        selectBox.type = 'checkbox';
+        selectBox.checked = selectedMessageIds.has(message.$id);
+        selectBox.addEventListener('change', () => {
+          if (selectBox.checked) selectedMessageIds.add(message.$id);
+          else selectedMessageIds.delete(message.$id);
+          updateMessageSelectionToolbar();
+        });
+        selectLabel.append(selectBox);
+        card.append(selectLabel);
+      }
       if (message.mediaFileId && message.mediaType) {
         const fileView = storage.getFileView({ bucketId: MEDIA_BUCKET_ID, fileId: message.mediaFileId });
         const url = fileView instanceof URL ? fileView.href : String(fileView);
@@ -1381,6 +1452,7 @@
 
       list.append(card);
     });
+    updateMessageSelectionToolbar();
     if (activeConnectionId && !$('#chatRoomView').classList.contains('hidden')) {
       window.requestAnimationFrame(() => {
         if (shouldFollowLatest) jumpToLatestMessage(false);
@@ -1388,6 +1460,29 @@
       });
     }
   }
+
+  $('#messageSelectionToggle')?.addEventListener('click', () => {
+    messageSelectionMode = !messageSelectionMode;
+    if (!messageSelectionMode) selectedMessageIds.clear();
+    $('#messageSelectionToggle').textContent = language === 'fa'
+      ? (messageSelectionMode ? 'لغو انتخاب' : 'انتخاب پیام‌ها')
+      : (messageSelectionMode ? 'Cancel selection' : 'Select messages');
+    renderMessages(cachedMessages);
+    updateMessageSelectionToolbar();
+  });
+  $('#messageSelectAll')?.addEventListener('change', event => {
+    if (event.target.checked) {
+      const person = knownConnections.find(c => c.connectionId === activeConnectionId);
+      const hiddenKey = 'q_hidden_messages_' + currentUser?.$id;
+      let hidden = [];
+      try { hidden = JSON.parse(localStorage.getItem(hiddenKey) || '[]'); } catch {}
+      cachedMessages
+        .filter(m => person && (m.senderId === person.userId || m.receiverId === person.userId) && !hidden.includes(m.$id))
+        .forEach(m => selectedMessageIds.add(m.$id));
+    } else selectedMessageIds.clear();
+    renderMessages(cachedMessages);
+  });
+  $('#messageDeleteSelectedButton')?.addEventListener('click', deleteSelectedMessages);
 
   async function loadMessages() {
     if (!currentUser) {
