@@ -1169,6 +1169,7 @@
     const previousThread = $('#chatThread');
     const shouldFollowLatest = !previousThread?.lastElementChild || previousThread.lastElementChild.getBoundingClientRect().bottom <= window.innerHeight + 80;
     cachedMessages = Array.isArray(rows) ? rows : [];
+    $('#jumpToLatestButton')?.classList.add('hidden');
     const unreadDot = $('#messagesUnreadDot');
     if (unreadDot) {
       const hasUnread = cachedMessages.some(message =>
