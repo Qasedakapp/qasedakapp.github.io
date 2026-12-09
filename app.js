@@ -1827,3 +1827,5 @@
     });
   }
 })();
+
+// Payexa support: custom amounts are entered in rials; return and cancellation are handled on this page.
