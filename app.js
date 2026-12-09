@@ -1674,7 +1674,15 @@
   });
   $('#donationCustomCancelButton').addEventListener('click', () => {
     $('#donationCustomAmount').value = '';
-    setNotice('#donationNotice', language === 'fa' ? 'درخواست مبلغ دلخواه لغو شد.' : 'Custom amount entry cancelled.');
+    activeSupportPaymentId = '';
+    sessionStorage.removeItem('qasedak_support_payment_id');
+    $('#donationPayLink').classList.add('hidden');
+    $('#donationPayLink').removeAttribute('href');
+    $('#donationPaymentSummary').textContent = '';
+    $('#donationCardInfo').textContent = '';
+    $('#donationVerifyButton').disabled = true;
+    $('#donationResult').classList.add('hidden');
+    setNotice('#donationNotice', language === 'fa' ? 'درخواست لغو شد؛ مبلغ و لینک پرداخت پاک شدند.' : 'Cancelled. The amount and payment link have been cleared.');
   });
   $('#donationVerifyButton').addEventListener('click', verifySupportPayment);
   activeSupportPaymentId = sessionStorage.getItem('qasedak_support_payment_id') || '';
