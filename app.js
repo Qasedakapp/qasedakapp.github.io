@@ -42,6 +42,7 @@
   let knownConnections = [];
   let activeConnectionId = '';
   let cachedMessages = [];
+  let chatBlockState = { blockedByMe: false, blockedMe: false };
   let profileAccessMigrationAttempted = false;
   function setNotice(selector, message, isError = false) {
     const element = $(selector);
@@ -53,7 +54,7 @@
   function show(view) {
     document.querySelectorAll('.view').forEach((item) => item.classList.toggle('active', item.id === view + 'View'));
     document.querySelectorAll('.bottom-nav button').forEach((button) => button.classList.toggle('selected', button.dataset.view === view));
-    if (view === 'messages' && currentUser && currentUser.emailVerification) { loadMessages(); loadCoreState(); }
+    if (view === 'messages' && currentUser && currentUser.emailVerification) { loadMessages(); loadCoreState(); loadBlockedUsers(); }
     if (view === 'wheel') loadWheelStatus();
     if (view === 'encounters' && currentUser && currentUser.emailVerification) loadCoreState();
   }
@@ -909,6 +910,7 @@
     }
     renderConversationList();
     if (activeConnectionId) openConversation(activeConnectionId, false);
+    loadBlockedUsers();
   }
 
   function renderConversationList() {
@@ -943,6 +945,107 @@
     });
   }
 
+  function updateChatBlockControls() {
+    const button = $('#chatBlockButton');
+    if (!button) return;
+    button.disabled = chatBlockState.blockedMe && !chatBlockState.blockedByMe;
+    button.textContent = chatBlockState.blockedByMe
+      ? (language === 'fa' ? 'رفع مسدودیت' : 'Unblock')
+      : chatBlockState.blockedMe
+        ? (language === 'fa' ? 'این کاربر تو را مسدود کرده' : 'You are blocked')
+        : (language === 'fa' ? 'مسدود کردن' : 'Block');
+    const blocked = chatBlockState.blockedByMe || chatBlockState.blockedMe;
+    ['chatInput','chatSendButton','chatMediaButton','chatVideoButton','chatMusicButton','voiceRecordButton'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = blocked;
+    });
+    if (blocked) {
+      $('#chatInput').placeholder = language === 'fa' ? 'ارسال پیام در این گفت‌وگو غیرفعال است.' : 'Messaging is disabled in this conversation.';
+      setNotice('#chatNotice', chatBlockState.blockedByMe
+        ? (language === 'fa' ? 'این کاربر را مسدود کرده‌ای؛ برای ادامهٔ گفت‌وگو، مسدودیت را بردار.' : 'You blocked this user. Unblock them to resume the conversation.')
+        : (language === 'fa' ? 'این کاربر تو را مسدود کرده است.' : 'This user has blocked you.'), true);
+    } else {
+      $('#chatInput').placeholder = language === 'fa' ? 'پیامت را اینجا بنویس...' : 'Write your message here...';
+      setNotice('#chatNotice', '');
+    }
+  }
+
+  async function refreshChatBlockStatus() {
+    const person = knownConnections.find(c => c.connectionId === activeConnectionId);
+    if (!person) return;
+    try {
+      const result = await callCore('chatBlockStatus', { connectionId: activeConnectionId, userId: person.userId });
+      chatBlockState = { blockedByMe: Boolean(result.blockedByMe), blockedMe: Boolean(result.blockedMe) };
+    } catch (error) {
+      console.warn('Could not load chat block status:', error);
+      chatBlockState = { blockedByMe: false, blockedMe: false };
+    }
+    updateChatBlockControls();
+  }
+
+  async function toggleChatBlock() {
+    const person = knownConnections.find(c => c.connectionId === activeConnectionId);
+    if (!person) return;
+    const unblocking = chatBlockState.blockedByMe;
+    const prompt = unblocking
+      ? (language === 'fa' ? 'مسدودیت این کاربر برداشته شود؟' : 'Unblock this user?')
+      : (language === 'fa' ? 'این کاربر مسدود شود؟ دیگر نمی‌توانید در این گفت‌وگو پیام بفرستید.' : 'Block this user? Messaging in this conversation will stop.');
+    if (!window.confirm(prompt)) return;
+    const button = $('#chatBlockButton');
+    button.disabled = true;
+    try {
+      await callCore(unblocking ? 'chatUnblock' : 'chatBlock', { connectionId: activeConnectionId, userId: person.userId });
+      await refreshChatBlockStatus();
+      await loadMessages();
+      await loadBlockedUsers();
+      setNotice('#chatNotice', unblocking
+        ? (language === 'fa' ? 'مسدودیت برداشته شد.' : 'User unblocked.')
+        : (language === 'fa' ? 'کاربر مسدود شد.' : 'User blocked.'));
+    } catch (error) {
+      setNotice('#chatNotice', explainError(error), true);
+    } finally { button.disabled = false; updateChatBlockControls(); }
+  }
+
+  async function loadBlockedUsers() {
+    const list = $('#blockedUsersList');
+    if (!list || !currentUser || !currentUser.emailVerification) return;
+    try {
+      const result = await callCore('chatBlockedList');
+      list.replaceChildren();
+      if (!Array.isArray(result.rows) || !result.rows.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = language === 'fa' ? 'کاربری را مسدود نکرده‌ای.' : 'You have not blocked anyone.';
+        list.append(empty);
+        return;
+      }
+      result.rows.forEach(person => {
+        const row = document.createElement('div');
+        row.className = 'blocked-user-row';
+        const name = document.createElement('span');
+        name.textContent = (person.displayName || person.username || person.userId) + (person.username ? ' · @' + person.username : '');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'text-button';
+        button.textContent = language === 'fa' ? 'رفع مسدودیت' : 'Unblock';
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          try {
+            await callCore('chatUnblock', { userId: person.userId });
+            await loadBlockedUsers();
+            if (activeConnectionId) await refreshChatBlockStatus();
+          } catch (error) {
+            setNotice('#chatListNotice', explainError(error), true);
+          } finally { button.disabled = false; }
+        });
+        row.append(name, button);
+        list.append(row);
+      });
+    } catch (error) {
+      setNotice('#chatListNotice', explainError(error), true);
+    }
+  }
+
   function openConversation(connectionId, refresh = true) {
     const person = knownConnections.find(c => c.connectionId === connectionId);
     if (!person) return;
@@ -951,6 +1054,9 @@
     $('#chatPersonName').textContent = person.displayName || person.username;
     $('#chatPersonUsername').textContent = '@' + person.username;
     $('#chatAvatar').textContent = (person.displayName || person.username || '✳').trim().slice(0,1).toUpperCase();
+    chatBlockState = { blockedByMe: false, blockedMe: false };
+    updateChatBlockControls();
+    refreshChatBlockStatus();
     renderMessages(cachedMessages);
     window.requestAnimationFrame(() => jumpToLatestMessage(false));
     callCore('markRead', { connectionId }).then(() => loadMessages()).catch(error => console.warn('Could not mark messages read:', error));
@@ -1829,6 +1935,8 @@
   $('#dailyWheelSpinButton').addEventListener('click', () => spinQasedakWheel('spinDailyWheel', '#dailyWheelSpinButton'));
   $('#birthdayWheelSpinButton').addEventListener('click', () => spinQasedakWheel('spinBirthdayLegendaryWheel', '#birthdayWheelSpinButton'));
   $('#jumpToLatestButton').addEventListener('click', () => jumpToLatestMessage(true));
+  $('#chatBlockButton').addEventListener('click', toggleChatBlock);
+  $('#blockedUsersToggle').addEventListener('click', () => { $('#blockedUsersPanel').classList.toggle('hidden'); loadBlockedUsers(); });
   window.addEventListener('scroll', updateJumpToLatestButton, { passive: true });
   window.addEventListener('resize', updateJumpToLatestButton);
   $('#chatSendButton').addEventListener('click', sendConnectedMessage);
