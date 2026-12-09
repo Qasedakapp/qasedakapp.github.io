@@ -346,6 +346,8 @@
         <h2 data-fa="گفت‌وگوهای تو" data-en="Your conversations">گفت‌وگوهای تو</h2>
         <p class="muted" data-fa="هر گفت‌وگو، ادامهٔ یک برخورد دوطرفه است." data-en="Every conversation begins with a mutual connection.">هر گفت‌وگو، ادامهٔ یک برخورد دوطرفه است.</p>
         <div id="conversationList" class="conversation-list"><p class="empty">هنوز گفت‌وگویی نداری.</p></div>
+        <button id="blockedUsersToggle" class="secondary blocked-users-toggle" type="button" data-fa="کاربران مسدودشده" data-en="Blocked users">کاربران مسدودشده</button>
+        <section id="blockedUsersPanel" class="blocked-users-panel hidden"><h3 data-fa="فهرست مسدودشده‌ها" data-en="Blocked users">فهرست مسدودشده‌ها</h3><div id="blockedUsersList" class="blocked-users-list"><p class="empty">...</p></div><p id="chatListNotice" class="notice" role="status"></p></section>
       </div>
       <div id="chatRoomView" class="chat-room hidden">
         <div class="chat-room-top">
@@ -354,7 +356,7 @@
             <span id="chatAvatar" class="chat-avatar">✳</span>
             <span><strong id="chatPersonName">گفت‌وگو</strong><small id="chatPersonUsername">@username</small></span>
           </button>
-          <span class="chat-lock" title="ارتباط تأییدشده">✧</span>
+          <button id="chatBlockButton" class="chat-block-button" type="button" data-fa="مسدود کردن" data-en="Block">مسدود کردن</button>
         </div>
         <div id="chatThread" class="chat-thread"><p class="empty">پیامی در این گفت‌وگو نیست؛ اولین پیام را تو بفرست.</p></div>
         <button id="jumpToLatestButton" class="chat-jump-latest hidden" type="button" aria-label="رفتن به آخرین پیام" title="رفتن به آخرین پیام" data-fa="↓ آخرین پیام" data-en="↓ Latest message">↓ آخرین پیام</button>
