@@ -952,6 +952,7 @@
     $('#chatPersonUsername').textContent = '@' + person.username;
     $('#chatAvatar').textContent = (person.displayName || person.username || '✳').trim().slice(0,1).toUpperCase();
     renderMessages(cachedMessages);
+    window.requestAnimationFrame(() => jumpToLatestMessage(false));
     callCore('markRead', { connectionId }).then(() => loadMessages()).catch(error => console.warn('Could not mark messages read:', error));
     if (refresh) loadMessages();
   }
@@ -987,6 +988,7 @@
       $('#chatInput').value = ''; $('#chatCharCount').textContent = '0';
       setNotice('#chatNotice', language === 'fa' ? 'پیام در سرور ذخیره شد.' : 'Message stored on the server.');
       await loadMessages();
+      jumpToLatestMessage();
     } catch (e) { setNotice('#chatNotice', explainError(e), true); }
     finally { button.disabled = false; }
   }
@@ -1144,7 +1146,28 @@
     } catch (error) { setNotice('#chatNotice', language === 'fa' ? 'اجازهٔ دسترسی به میکروفون داده نشد.' : 'Microphone permission was not granted.', true); }
   }
 
+  function updateJumpToLatestButton() {
+    const button = $('#jumpToLatestButton');
+    const thread = $('#chatThread');
+    if (!button || !thread || !activeConnectionId || $('#chatRoomView').classList.contains('hidden') || !thread.lastElementChild) {
+      button?.classList.add('hidden');
+      return;
+    }
+    const lastMessageBottom = thread.lastElementChild.getBoundingClientRect().bottom;
+    const nearLatest = lastMessageBottom <= window.innerHeight - 105;
+    button.classList.toggle('hidden', nearLatest);
+  }
+
+  function jumpToLatestMessage(smooth = true) {
+    const lastMessage = $('#chatThread')?.lastElementChild;
+    if (!lastMessage) return;
+    lastMessage.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'end' });
+    window.setTimeout(updateJumpToLatestButton, smooth ? 350 : 0);
+  }
+
   function renderMessages(rows) {
+    const previousThread = $('#chatThread');
+    const shouldFollowLatest = !previousThread?.lastElementChild || previousThread.lastElementChild.getBoundingClientRect().bottom <= window.innerHeight + 80;
     cachedMessages = Array.isArray(rows) ? rows : [];
     const unreadDot = $('#messagesUnreadDot');
     if (unreadDot) {
@@ -1245,6 +1268,12 @@
 
       list.append(card);
     });
+    if (activeConnectionId && !$('#chatRoomView').classList.contains('hidden')) {
+      window.requestAnimationFrame(() => {
+        if (shouldFollowLatest) jumpToLatestMessage(false);
+        updateJumpToLatestButton();
+      });
+    }
   }
 
   async function loadMessages() {
@@ -1798,6 +1827,9 @@
   updateWheelSoundToggle();
   $('#dailyWheelSpinButton').addEventListener('click', () => spinQasedakWheel('spinDailyWheel', '#dailyWheelSpinButton'));
   $('#birthdayWheelSpinButton').addEventListener('click', () => spinQasedakWheel('spinBirthdayLegendaryWheel', '#birthdayWheelSpinButton'));
+  $('#jumpToLatestButton').addEventListener('click', () => jumpToLatestMessage(true));
+  window.addEventListener('scroll', updateJumpToLatestButton, { passive: true });
+  window.addEventListener('resize', updateJumpToLatestButton);
   $('#chatSendButton').addEventListener('click', sendConnectedMessage);
   $('#chatMediaButton').addEventListener('click', () => $('#chatMediaInput').click());
   $('#chatVideoButton').addEventListener('click', () => $('#chatVideoInput').click());
