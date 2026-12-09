@@ -36,6 +36,7 @@ jobs:
 
 # Notification UI update deployment trigger.
 # Publish the latest Payexa support form and return-flow UI.
+# A fresh workflow run gets a clean Pages artifact; avoid retrying only the deploy job after upload.
 
   smoke:
     needs: deploy
