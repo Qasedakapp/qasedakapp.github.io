@@ -469,6 +469,8 @@
     realtimeUnsubscribe = null;
     currentUser = null;
     currentProfile = null;
+    lastMessagesSignature = null;
+    cachedMessages = [];
     updateAccountUI();
     renderMessages([]);
     $('#encounterList').replaceChildren(); $('#badgeList').replaceChildren(); $('#connectionSelect').replaceChildren(); $('#seedCount').textContent = '0';
