@@ -502,10 +502,10 @@
     const enteredAmount = Number(amountValue);
     const amountRial = inputUnit === 'rial' ? enteredAmount : enteredAmount * 10;
     if (!Number.isSafeInteger(enteredAmount) || !Number.isSafeInteger(amountRial)
-      || amountRial < 200000 || amountRial % 10 !== 0) {
+      || amountRial < 500000 || amountRial % 10 !== 0) {
       setNotice('#donationNotice', language === 'fa'
-        ? 'حداقل مبلغ حمایت ۲۰۰٬۰۰۰ ریال است؛ مبلغ را به ریال و مضرب ۱۰ وارد کن.'
-        : 'The minimum support is 200,000 rials. Enter rials in multiples of 10.', true);
+        ? 'حداقل مبلغ حمایت ۵۰۰٬۰۰۰ ریال (۵۰٬۰۰۰ تومان) است؛ مبلغ را به ریال و مضرب ۱۰ وارد کن.'
+        : 'The minimum support is 500,000 rials (50,000 toman). Enter rials in multiples of 10.', true);
       return;
     }
     const amountToman = amountRial / 10;
@@ -1680,9 +1680,36 @@
   activeSupportPaymentId = sessionStorage.getItem('qasedak_support_payment_id') || '';
   if (activeSupportPaymentId) {
     $('#donationResult').classList.remove('hidden');
+    $('#donationVerifyButton').disabled = false;
     $('#donationPaymentSummary').textContent = language === 'fa'
       ? 'یک پرداخت حمایتی در انتظار بررسی داری.'
       : 'You have a support payment waiting for verification.';
+  }
+  const supportReturnParams = new URLSearchParams(window.location.search);
+  const returnedPaymentId = supportReturnParams.get('payment_id');
+  const returnedPaymentStatus = (supportReturnParams.get('status') || '').toLowerCase();
+  if (returnedPaymentId) {
+    if (returnedPaymentStatus === 'canceled' || returnedPaymentStatus === 'expired') {
+      sessionStorage.removeItem('qasedak_support_payment_id');
+      activeSupportPaymentId = '';
+      $('#donationResult').classList.add('hidden');
+      setNotice('#donationNotice', language === 'fa'
+        ? 'پرداخت لغو شد یا مهلتش تمام شد؛ هیچ پرداختی تأیید نشده است.'
+        : 'Payment was cancelled or expired. No payment was verified.');
+    } else {
+      activeSupportPaymentId = returnedPaymentId;
+      sessionStorage.setItem('qasedak_support_payment_id', returnedPaymentId);
+      $('#donationResult').classList.remove('hidden');
+      $('#donationVerifyButton').disabled = false;
+      $('#donationPaymentSummary').textContent = language === 'fa'
+        ? 'از درگاه برگشتی؛ برای تأیید نهایی، دکمهٔ بررسی پرداخت را بزن.'
+        : 'You returned from Payexa. Select verify payment to confirm.';
+      setNotice('#donationNotice', language === 'fa'
+        ? 'به قاصدک برگشتی؛ وضعیت پرداخت را همین‌جا بررسی کن.'
+        : 'You are back at Qasedak. Verify the payment here.');
+      if (returnedPaymentStatus === 'paid') verifySupportPayment();
+    }
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
   }
 
   $('#supportOpenButton').addEventListener('click', async () => {
