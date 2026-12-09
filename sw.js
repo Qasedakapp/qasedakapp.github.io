@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v51-home-release-button';
+const CACHE = 'qasedak-v52-release-nav-and-member-home';
 const FILES = [
   './',
   './index.html',
