@@ -1829,3 +1829,4 @@
 })();
 
 // Payexa support: custom amounts are entered in rials; return and cancellation are handled on this page.
+// The hosted payment return is reconciled from payment_id/status query parameters.
