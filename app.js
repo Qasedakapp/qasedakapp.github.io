@@ -28,6 +28,8 @@
   const functions = new Functions(client);
   const storage = new Storage(client);
   const MEDIA_BUCKET_ID = 'qasedak-media';
+  const SUPPORT_API_BASE = 'https://gapmate-violet.onrender.com';
+  let activeSupportPaymentId = '';
   let mediaRecorder = null;
   let voiceChunks = [];
   let pendingMedia = [];
@@ -478,6 +480,111 @@
     try { payload = JSON.parse(execution.responseBody || '{}'); } catch {}
     if (execution.statusCode < 200 || execution.statusCode >= 300 || payload.error) throw new Error(payload.error || ('Core service returned HTTP ' + execution.statusCode));
     return payload;
+  }
+
+  function formatSupportToman(value) {
+    return new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en-US').format(Number(value) || 0);
+  }
+
+  async function getSupportJwt() {
+    if (!currentUser || !currentUser.emailVerification) {
+      show('account');
+      setNotice('#authNotice', language === 'fa'
+        ? 'برای حمایت از قاصدک، ابتدا وارد حساب تأییدشده‌ات شو.'
+        : 'Sign in with a verified account before supporting Qasedak.', true);
+      return null;
+    }
+    const token = await account.createJWT();
+    return token.jwt;
+  }
+
+  async function requestSupportPayment(amountValue, button) {
+    const amountToman = Number(amountValue);
+    if (!Number.isSafeInteger(amountToman) || amountToman < 20000) {
+      setNotice('#donationNotice', language === 'fa'
+        ? 'حداقل مبلغ حمایت ۲۰٬۰۰۰ تومان است.'
+        : 'The minimum support amount is 20,000 toman.', true);
+      return;
+    }
+    if (button) button.disabled = true;
+    setNotice('#donationNotice', language === 'fa' ? 'در حال ساخت لینک امن پرداخت...' : 'Creating a secure payment link...');
+    try {
+      const jwt = await getSupportJwt();
+      if (!jwt) return;
+      const response = await fetch(SUPPORT_API_BASE + '/api/payexa/support/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Appwrite-JWT': jwt },
+        body: JSON.stringify({ amountToman })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.ok) throw new Error(payload.error || ('Payment service returned HTTP ' + response.status));
+
+      activeSupportPaymentId = payload.paymentId;
+      sessionStorage.setItem('qasedak_support_payment_id', activeSupportPaymentId);
+      $('#donationPaymentSummary').textContent = language === 'fa'
+        ? 'مبلغ حمایت انتخابی: ' + formatSupportToman(amountToman) + ' تومان'
+        : 'Selected support amount: ' + formatSupportToman(amountToman) + ' toman';
+      const details = [];
+      if (payload.payableAmountToman != null) details.push((language === 'fa' ? 'مبلغ دقیق پرداخت: ' : 'Exact amount: ') + formatSupportToman(payload.payableAmountToman) + (language === 'fa' ? ' تومان' : ' toman'));
+      if (payload.cardNumber) details.push((language === 'fa' ? 'شماره کارت: ' : 'Card number: ') + payload.cardNumber);
+      if (payload.cardHolder) details.push((language === 'fa' ? 'به نام: ' : 'Card holder: ') + payload.cardHolder);
+      if (payload.expiresAt) details.push((language === 'fa' ? 'مهلت پرداخت تا: ' : 'Expires at: ') + new Date(payload.expiresAt).toLocaleString(language === 'fa' ? 'fa-IR' : 'en-US'));
+      $('#donationCardInfo').textContent = details.join('\n');
+      $('#donationPayLink').href = payload.paymentUrl;
+      $('#donationPayLink').classList.remove('hidden');
+      $('#donationVerifyButton').disabled = false;
+      $('#donationResult').classList.remove('hidden');
+      setNotice('#donationNotice', language === 'fa'
+        ? 'لینک پرداخت آماده است. پس از پرداخت، به قاصدک برگرد و «پرداخت کردم، بررسی کن» را بزن.'
+        : 'Your payment link is ready. After paying, return to Qasedak and select “I paid — verify”.');
+      $('#donationResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (error) {
+      setNotice('#donationNotice', explainError(error), true);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  async function verifySupportPayment() {
+    const paymentId = activeSupportPaymentId || sessionStorage.getItem('qasedak_support_payment_id') || '';
+    if (!paymentId) {
+      setNotice('#donationNotice', language === 'fa' ? 'ابتدا یک پرداخت حمایتی بساز.' : 'Create a support payment first.', true);
+      return;
+    }
+    const button = $('#donationVerifyButton');
+    button.disabled = true;
+    setNotice('#donationNotice', language === 'fa' ? 'در حال بررسی پرداخت...' : 'Verifying payment...');
+    try {
+      const jwt = await getSupportJwt();
+      if (!jwt) return;
+      const response = await fetch(SUPPORT_API_BASE + '/api/payexa/support/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Appwrite-JWT': jwt },
+        body: JSON.stringify({ paymentId })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.paid) {
+        if (payload.status === 'expired') {
+          sessionStorage.removeItem('qasedak_support_payment_id');
+          activeSupportPaymentId = '';
+        }
+        throw new Error(payload.error || ('Payment verification returned HTTP ' + response.status));
+      }
+      sessionStorage.removeItem('qasedak_support_payment_id');
+      activeSupportPaymentId = '';
+      $('#donationPayLink').classList.add('hidden');
+      $('#donationPaymentSummary').textContent = language === 'fa'
+        ? '🌼 حمایت ' + formatSupportToman(payload.amountToman) + ' تومانی با موفقیت تأیید شد.'
+        : '🌼 Your ' + formatSupportToman(payload.amountToman) + ' toman support was verified successfully.';
+      $('#donationCardInfo').textContent = language === 'fa'
+        ? 'از همراهی و مهربونیت ممنونیم؛ همهٔ امکانات قاصدک همچنان برای همه رایگانه. 💜'
+        : 'Thank you for your kindness. Every Qasedak feature remains free for everyone. 💜';
+      setNotice('#donationNotice', language === 'fa' ? 'پرداخت با موفقیت تأیید شد. ممنون از همراهیت! 💜' : 'Payment verified. Thank you for your support! 💜');
+    } catch (error) {
+      setNotice('#donationNotice', explainError(error), true);
+    } finally {
+      button.disabled = false;
+    }
   }
 
   function renderSupportTickets(rows, target, adminMode = false) {
@@ -1556,6 +1663,21 @@
     $('#profileSettingsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   $('#profileSettingsClose').addEventListener('click', () => $('#profileSettingsPanel').classList.add('hidden'));
+  document.querySelectorAll('[data-support-amount]').forEach(button => {
+    button.addEventListener('click', () => requestSupportPayment(button.dataset.supportAmount, button));
+  });
+  $('#donationCustomButton').addEventListener('click', () => {
+    requestSupportPayment($('#donationCustomAmount').value, $('#donationCustomButton'));
+  });
+  $('#donationVerifyButton').addEventListener('click', verifySupportPayment);
+  activeSupportPaymentId = sessionStorage.getItem('qasedak_support_payment_id') || '';
+  if (activeSupportPaymentId) {
+    $('#donationResult').classList.remove('hidden');
+    $('#donationPaymentSummary').textContent = language === 'fa'
+      ? 'یک پرداخت حمایتی در انتظار بررسی داری.'
+      : 'You have a support payment waiting for verification.';
+  }
+
   $('#supportOpenButton').addEventListener('click', async () => {
     const isClosed = $('#supportPanel').classList.contains('hidden')
       && $('#supportAdminPanel').classList.contains('hidden');

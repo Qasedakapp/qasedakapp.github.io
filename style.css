@@ -789,3 +789,23 @@ img, video, canvas, iframe { max-width:100%; }
 .member-home{min-height:42vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 16px}
 .member-home h1{font-size:clamp(22px,6vw,30px);line-height:1.7;margin:0 0 12px}
 .member-home p{margin:0;color:var(--muted,#c5cfc8);font-size:16px}
+
+
+/* Payexa voluntary support checkout */
+.donation-checkout{max-width:620px;margin:18px auto 30px;padding:18px;border:1px solid rgba(205,174,105,.38);border-radius:18px;background:linear-gradient(145deg,rgba(205,174,105,.09),rgba(115,150,125,.07));}
+.donation-checkout h3{margin:0 0 8px;font-size:19px}
+.donation-checkout>p{color:var(--muted);font-size:13px;line-height:1.9}
+.donation-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.donation-presets button{width:100%;min-height:46px}
+.donation-custom-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+.donation-custom-row label{grid-column:1/-1;margin-bottom:-5px;font-size:13px}
+.donation-custom-row input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid rgba(135,160,145,.4);border-radius:12px;background:rgba(0,0,0,.12);color:var(--text);font:inherit}
+.donation-custom-row button{min-height:44px;white-space:nowrap}
+.donation-login-note{font-size:11px!important}
+.donation-result{margin-top:14px;padding:14px;border:1px solid rgba(135,160,145,.3);border-radius:14px;background:rgba(0,0,0,.12)}
+.donation-result.hidden{display:none}
+.donation-result p{white-space:pre-line;line-height:1.9;font-size:13px}
+#donationPayLink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:5px 0;padding:11px 16px}
+#donationPayLink.hidden{display:none}
+#donationVerifyButton{margin:5px 0}
+@media(max-width:420px){.donation-custom-row{grid-template-columns:1fr}.donation-custom-row label{grid-column:auto}.donation-custom-row button{width:100%}}

@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v49-usage-guide';
+const CACHE = 'qasedak-v50-payexa-support';
 const FILES = [
   './',
   './index.html',

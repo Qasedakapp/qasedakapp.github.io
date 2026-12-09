@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="./icon.svg">
   <meta name="description" content="قاصدک؛ هر پیام، یک امکان تازه.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://fra.cloud.appwrite.io wss://fra.cloud.appwrite.io; img-src 'self' data: blob: https://fra.cloud.appwrite.io; media-src 'self' blob: https://fra.cloud.appwrite.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://fra.cloud.appwrite.io wss://fra.cloud.appwrite.io https://gapmate-violet.onrender.com; img-src 'self' data: blob: https://fra.cloud.appwrite.io; media-src 'self' blob: https://fra.cloud.appwrite.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261209-13">
+  <link rel="stylesheet" href="style.css?v=20261209-14">
   <title>قاصدک | Dandelion</title>
 </head>
 <body>
@@ -391,8 +391,31 @@
         <p data-fa="تصمیم گرفتیم فعلاً تمام امکانات قاصدک را رایگان در اختیار همه قرار بدهیم و ببینیم آیا این مسیر با حمایت داوطلبانه شما ادامه پیدا می‌کند یا نه." data-en="For now, we’ve decided to make all Qasedak features available to everyone for free, and see whether your voluntary support can help us keep this journey going.">تصمیم گرفتیم فعلاً تمام امکانات قاصدک را رایگان در اختیار همه قرار بدهیم و ببینیم آیا این مسیر با حمایت داوطلبانه شما ادامه پیدا می‌کند یا نه.</p>
         <p data-fa="اگر قاصدک را دوست دارید و مایلید به ادامه فعالیت و بهتر شدنش کمک کنید، حمایت شما باعث دلگرمی ماست." data-en="If you enjoy Qasedak and would like to help it continue and improve, your support would mean a lot to us.">اگر قاصدک را دوست دارید و مایلید به ادامه فعالیت و بهتر شدنش کمک کنید، حمایت شما باعث دلگرمی ماست.</p>
         <p data-fa="البته هیچ اجباری در کار نیست؛ استفاده از قاصدک کاملاً رایگان است و حمایت نکردن هیچ تأثیری روی امکانات شما ندارد." data-en="There is absolutely no obligation. Qasedak is free to use, and choosing not to support us will not affect the features available to you.">البته هیچ اجباری در کار نیست؛ استفاده از قاصدک کاملاً رایگان است و حمایت نکردن هیچ تأثیری روی امکانات شما ندارد.</p>
-        <p class="store-footnote" data-fa="اگر روزی راه امن و شفافی برای حمایت فراهم شود، همین‌جا اطلاع‌رسانی می‌کنیم." data-en="If a safe and transparent way to contribute becomes available, we’ll announce it here.">اگر روزی راه امن و شفافی برای حمایت فراهم شود، همین‌جا اطلاع‌رسانی می‌کنیم.</p>
+        <p class="store-footnote" data-fa="حمایت کاملاً اختیاری است و هیچ سکه، امتیاز یا قابلیت ویژه‌ای ایجاد نمی‌کند." data-en="Support is entirely optional and does not provide coins, points or special features.">حمایت کاملاً اختیاری است و هیچ سکه، امتیاز یا قابلیت ویژه‌ای ایجاد نمی‌کند.</p>
       </article>
+      <section class="donation-checkout" aria-labelledby="donationTitle">
+        <h3 id="donationTitle" data-fa="حمایت داوطلبانه با پی‌اکسا" data-en="Voluntary support via Payexa">حمایت داوطلبانه با پی‌اکسا</h3>
+        <p data-fa="مبلغ دلخواهت را انتخاب کن. حداقل حمایت ۲۰٬۰۰۰ تومان است و سقف ثابتی ندارد." data-en="Choose your preferred amount. The minimum is 20,000 toman, with no fixed upper limit.">مبلغ دلخواهت را انتخاب کن. حداقل حمایت ۲۰٬۰۰۰ تومان است و سقف ثابتی ندارد.</p>
+        <div class="donation-presets">
+          <button type="button" class="secondary" data-support-amount="50000">۵۰٬۰۰۰ تومان</button>
+          <button type="button" class="secondary" data-support-amount="100000">۱۰۰٬۰۰۰ تومان</button>
+          <button type="button" class="secondary" data-support-amount="200000">۲۰۰٬۰۰۰ تومان</button>
+          <button type="button" class="secondary" data-support-amount="500000">۵۰۰٬۰۰۰ تومان</button>
+        </div>
+        <div class="donation-custom-row">
+          <label for="donationCustomAmount" data-fa="مبلغ دلخواه (تومان)" data-en="Custom amount (toman)">مبلغ دلخواه (تومان)</label>
+          <input id="donationCustomAmount" type="number" min="20000" step="1000" inputmode="numeric" placeholder="مثلاً ۱۵۰۰۰۰">
+          <button id="donationCustomButton" type="button" class="primary" data-fa="پرداخت مبلغ دلخواه" data-en="Support with custom amount">پرداخت مبلغ دلخواه</button>
+        </div>
+        <p class="donation-login-note" data-fa="برای ساخت و بررسی امن پرداخت، باید وارد حساب تأییدشده‌ات شده باشی." data-en="Sign in with a verified account to create and verify a secure payment.">برای ساخت و بررسی امن پرداخت، باید وارد حساب تأییدشده‌ات شده باشی.</p>
+        <p id="donationNotice" class="notice" role="status" aria-live="polite"></p>
+        <div id="donationResult" class="donation-result hidden">
+          <p id="donationPaymentSummary"></p>
+          <p id="donationCardInfo"></p>
+          <a id="donationPayLink" class="primary" href="#" target="_blank" rel="noopener noreferrer" data-fa="پرداخت از طریق پی‌اکسا" data-en="Pay with Payexa">پرداخت از طریق پی‌اکسا</a>
+          <button id="donationVerifyButton" type="button" class="secondary" data-fa="پرداخت کردم؛ بررسی کن" data-en="I paid — verify">پرداخت کردم؛ بررسی کن</button>
+        </div>
+      </section>
     </section>
     <section id="guideView" class="view">
       <p class="eyebrow" data-fa="قدم‌به‌قدم در جهان قاصدک" data-en="A quick tour of Qasedak">قدم‌به‌قدم در جهان قاصدک</p>
@@ -417,6 +440,6 @@
   </nav>
   <div id="avatarLightbox" class="avatar-lightbox hidden" role="dialog" aria-modal="true" aria-label="Profile photo"><button id="avatarLightboxClose" class="avatar-lightbox-close" type="button" aria-label="Close">×</button><img id="avatarLightboxImage" alt="Profile photo" draggable="false"><div class="avatar-lightbox-controls" role="group" aria-label="Photo zoom controls"><button id="avatarZoomOut" type="button" aria-label="Zoom out">−</button><button id="avatarZoomReset" type="button" aria-label="Reset zoom">۱×</button><button id="avatarZoomIn" type="button" aria-label="Zoom in">+</button></div></div>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="app.js?v=20261209-13"></script>
+  <script src="app.js?v=20261209-14"></script>
 </body>
 </html>
