@@ -84,17 +84,21 @@ jobs:
                   topbar: rect('.topbar'),
                   bottomNav: rect('.bottom-nav'),
                   appwriteLoaded: Boolean(window.Appwrite),
-                  appScriptLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/app.js?v=20261208-07')),
-                  cssLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/style.css?v=20261208-06')),
+                  appScriptLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/app.js?v=20261209-14')),
+                  cssLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/style.css?v=20261209-14')),
                   supportButtonExists: Boolean(support),
                   supportInProfile: Boolean(support && support.closest('#profileView')),
                   supportInsideSettings: Boolean(support && support.closest('#profileSettingsPanel')),
+                  donationCheckoutExists: Boolean(document.querySelector('.donation-checkout')),
+                  donationPresetCount: document.querySelectorAll('[data-support-amount]').length,
+                  donationCustomButtonExists: Boolean(document.querySelector('#donationCustomButton')),
                   legacyMusicControls: ['ambientMusicControls','ambientMusicToggle','ambientModeInstrumental','ambientModeVocal'].filter(id => document.getElementById(id))
                 };
               });
               if (mobile.documentWidth > mobile.viewport + 2 || mobile.bodyWidth > mobile.viewport + 2) throw new Error('Mobile horizontal overflow: ' + JSON.stringify(mobile));
               if (!mobile.appwriteLoaded || !mobile.appScriptLoaded || !mobile.cssLoaded) throw new Error('A required frontend asset did not load: ' + JSON.stringify(mobile));
               if (!mobile.supportButtonExists || !mobile.supportInProfile || mobile.supportInsideSettings) throw new Error('Support entry is not in the expected profile location: ' + JSON.stringify(mobile));
+              if (!mobile.donationCheckoutExists || mobile.donationPresetCount !== 4 || !mobile.donationCustomButtonExists) throw new Error('Payexa support checkout UI is incomplete: ' + JSON.stringify(mobile));
               if (mobile.legacyMusicControls.length) throw new Error('Legacy ambient music controls are still present: ' + mobile.legacyMusicControls.join(','));
 
               const appwrite = await page.evaluate(async ({ APPWRITE, PROJECT_ID }) => {
