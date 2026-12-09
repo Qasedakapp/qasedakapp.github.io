@@ -35,6 +35,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Notification UI update deployment trigger.
+# Publish the latest Payexa support form and return-flow UI.
 
   smoke:
     needs: deploy
