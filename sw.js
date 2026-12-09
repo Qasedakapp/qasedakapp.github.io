@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v54-chat-jump-latest';
+const CACHE = 'qasedak-v55-chat-block-controls';
 const FILES = [
   './',
   './index.html',
