@@ -42,6 +42,9 @@
   let knownConnections = [];
   let activeConnectionId = '';
   let cachedMessages = [];
+  let lastMessagesSignature = null;
+  let messagesLoadPromise = null;
+  let realtimeRefreshTimer = null;
   let chatBlockState = { blockedByMe: false, blockedMe: false };
   let profileAccessMigrationAttempted = false;
   function setNotice(selector, message, isError = false) {
@@ -66,7 +69,7 @@
       element.textContent = element.dataset[language];
     });
     $('#chatInput').placeholder = language === 'fa' ? 'پیامت را اینجا بنویس...' : 'Write your message here...';
-    renderMessages([]);
+    renderMessages(cachedMessages);
     loadCoreState();
   }
 
@@ -1059,8 +1062,9 @@
     refreshChatBlockStatus();
     renderMessages(cachedMessages);
     window.requestAnimationFrame(() => jumpToLatestMessage(false));
-    callCore('markRead', { connectionId }).then(() => loadMessages()).catch(error => console.warn('Could not mark messages read:', error));
-    if (refresh) loadMessages();
+    callCore('markRead', { connectionId })
+      .then(() => loadMessages())
+      .catch(error => console.warn('Could not mark messages read:', error));
   }
 
   function openChatProfile() {
@@ -1384,25 +1388,49 @@
   }
 
   async function loadMessages() {
-    if (!currentUser) return renderMessages([]);
-    try {
-      // Read through the authenticated core function so inbox requests use
-      // the same verified identity and server-side database access as sends.
-      const payload = await callCore('inbox');
-      if (!Array.isArray(payload.rows)) throw new Error(payload.error || 'Invalid inbox response.');
-      renderMessages(payload.rows);
+    if (!currentUser) {
+      lastMessagesSignature = null;
+      renderMessages([]);
       return true;
-    } catch (error) {
-      setNotice('#chatNotice', explainError(error), true);
-      return false;
     }
+    if (messagesLoadPromise) return messagesLoadPromise;
+    messagesLoadPromise = (async () => {
+      try {
+        // Coalesce overlapping refreshes from polling, focus and realtime.
+        const payload = await callCore('inbox');
+        if (!Array.isArray(payload.rows)) throw new Error(payload.error || 'Invalid inbox response.');
+        // Avoid rebuilding every message DOM node when the inbox has not changed.
+        const signature = JSON.stringify(payload.rows.map(message => [
+          message.$id, message.senderId, message.receiverId, message.status,
+          message.body, message.mediaFileId, message.mediaType, message.mediaName,
+          message.$updatedAt, message.$createdAt
+        ]));
+        if (signature !== lastMessagesSignature) {
+          lastMessagesSignature = signature;
+          renderMessages(payload.rows);
+        }
+        return true;
+      } catch (error) {
+        setNotice('#chatNotice', explainError(error), true);
+        return false;
+      } finally {
+        messagesLoadPromise = null;
+      }
+    })();
+    return messagesLoadPromise;
   }
 
   function setupRealtime() {
     if (realtimeUnsubscribe) realtimeUnsubscribe();
     if (!currentUser) return;
     try {
-      realtimeUnsubscribe = client.subscribe('tablesdb.' + DATABASE_ID + '.tables.' + MESSAGES_TABLE + '.rows', () => loadMessages());
+      realtimeUnsubscribe = client.subscribe('tablesdb.' + DATABASE_ID + '.tables.' + MESSAGES_TABLE + '.rows', () => {
+        if (realtimeRefreshTimer) window.clearTimeout(realtimeRefreshTimer);
+        realtimeRefreshTimer = window.setTimeout(() => {
+          realtimeRefreshTimer = null;
+          if (document.visibilityState === 'visible') loadMessages();
+        }, 350);
+      });
     } catch (error) {
       console.warn('Realtime subscription unavailable:', error);
     }
@@ -1414,7 +1442,7 @@
     if (currentUser?.emailVerification && document.visibilityState === 'visible') {
       loadMessages();
     }
-  }, 12000);
+  }, 30000);
   window.addEventListener('focus', () => {
     if (currentUser?.emailVerification) loadMessages();
   });
