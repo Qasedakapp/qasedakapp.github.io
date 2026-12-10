@@ -860,3 +860,21 @@ img, video, canvas, iframe { max-width:100%; }
 .message-scroll-top{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;padding:4px 9px;border:1px solid #d5c18b88;border-radius:10px;background:#c9ae7022;color:var(--gold,#d8c58b);font:inherit;font-size:17px;font-weight:900;line-height:1;cursor:pointer}
 .message-scroll-top:active{transform:translateY(1px)}
 .message-scroll-top:focus-visible{outline:2px solid var(--gold,#d8c58b);outline-offset:2px}
+
+
+/* Fixed three-zone conversation layout and compact media menus */
+.chat-room{position:fixed;z-index:8;top:72px;bottom:78px;left:0;right:0;width:min(620px,calc(100% - 20px));min-height:0;height:auto;margin:0 auto;padding:0 8px 8px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.chat-room-top,.message-bulk-controls{flex:0 0 auto;background:var(--bg);z-index:2}
+.chat-room-top{padding:8px 0 12px}
+.message-bulk-controls{padding:8px 0;border-bottom:1px solid var(--line)}
+.chat-thread{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 4px;scrollbar-gutter:stable}
+.chat-compose{position:relative;z-index:3;flex:0 0 auto;bottom:auto;margin-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.chat-room>.notice{flex:0 0 auto}
+.chat-jump-latest{position:absolute;right:14px;bottom:112px;z-index:4}
+.chat-media-actions{display:flex;align-items:center;gap:8px}
+.chat-tool-menu-wrap{position:relative;display:inline-flex}
+.chat-tool-menu{position:absolute;bottom:calc(100% + 9px);right:0;z-index:30;min-width:150px;padding:7px;display:grid;gap:5px;border:1px solid var(--line);border-radius:14px;background:#1b2922;box-shadow:0 12px 32px #0009}
+.chat-tool-menu.hidden{display:none}
+.chat-tool-menu-item{width:100%;padding:10px 12px;text-align:right;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;white-space:nowrap;cursor:pointer}
+.chat-tool-menu-item:hover{background:#ffffff12}
+@media(max-width:480px){.chat-room{top:64px;bottom:72px;width:100%;padding-inline:8px}.chat-thread{padding:10px 2px}.chat-compose{bottom:auto}}
