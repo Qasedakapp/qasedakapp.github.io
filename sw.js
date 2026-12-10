@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v57-bulk-message-delete';
+const CACHE = 'qasedak-v58-chat-scroll-top';
 const FILES = [
   './',
   './index.html',
