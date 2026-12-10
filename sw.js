@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v58-chat-scroll-top';
+const CACHE = 'qasedak-v59-fixed-chat-menus';
 const FILES = [
   './',
   './index.html',
