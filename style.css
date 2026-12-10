@@ -854,3 +854,9 @@ img, video, canvas, iframe { max-width:100%; }
 .message-card.message-selectable{padding-inline-start:46px}
 .message-card.message-selectable.message-incoming{padding-inline-start:46px}
 @media(max-width:480px){.message-bulk-toolbar{gap:8px}.message-selection-count{margin-inline:0;width:100%}.message-bulk-toolbar #messageDeleteSelectedButton{flex:1}}
+
+
+/* Quick jump to the beginning of the chat history. */
+.message-scroll-top{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;padding:4px 9px;border:1px solid #d5c18b88;border-radius:10px;background:#c9ae7022;color:var(--gold,#d8c58b);font:inherit;font-size:17px;font-weight:900;line-height:1;cursor:pointer}
+.message-scroll-top:active{transform:translateY(1px)}
+.message-scroll-top:focus-visible{outline:2px solid var(--gold,#d8c58b);outline-offset:2px}
