@@ -1,11 +1,12 @@
-const CACHE = 'qasedak-v59-fixed-chat-menus';
+const CACHE = 'qasedak-v60-romantic-home';
 const FILES = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './qasedak-home-romantic.webp'
 ];
 
 self.addEventListener('install', event => {

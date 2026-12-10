@@ -878,3 +878,8 @@ img, video, canvas, iframe { max-width:100%; }
 .chat-tool-menu-item{width:100%;padding:10px 12px;text-align:right;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;white-space:nowrap;cursor:pointer}
 .chat-tool-menu-item:hover{background:#ffffff12}
 @media(max-width:480px){.chat-room{top:64px;bottom:72px;width:100%;padding-inline:8px}.chat-thread{padding:10px 2px}.chat-compose{bottom:auto}}
+
+
+.home-romantic-art{width:100%;max-width:1000px;margin:28px auto 34px;border:1px solid #d8c58b66;border-radius:26px;overflow:hidden;box-shadow:0 18px 55px #0006;background:#251d36;}
+.home-romantic-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+@media(max-width:620px){.home-romantic-art{width:calc(100% + 24px);margin:24px -12px 30px;border-radius:18px}.home-romantic-art img{aspect-ratio:4/3;object-fit:cover}}
