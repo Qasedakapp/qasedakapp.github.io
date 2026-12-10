@@ -2070,8 +2070,11 @@
   window.addEventListener('scroll', updateJumpToLatestButton, { passive: true });
   window.addEventListener('resize', updateJumpToLatestButton);
   $('#chatSendButton').addEventListener('click', sendConnectedMessage);
-  $('#chatMediaButton').addEventListener('click', () => $('#chatMediaInput').click());
-  $('#chatVideoButton').addEventListener('click', () => $('#chatVideoInput').click());
+  const toggleChatToolMenu = (buttonId, menuId) => { const menu = document.getElementById(menuId); const opening = menu.classList.contains('hidden'); document.querySelectorAll('.chat-tool-menu').forEach(item => item.classList.add('hidden')); document.querySelectorAll('.chat-tool-menu-wrap > button').forEach(item => item.setAttribute('aria-expanded', 'false')); if (opening) { menu.classList.remove('hidden'); document.getElementById(buttonId).setAttribute('aria-expanded', 'true'); } };
+  $('#chatMediaButton').addEventListener('click', () => toggleChatToolMenu('chatMediaButton', 'chatMediaMenu'));
+  $('#chatMicMenuButton').addEventListener('click', () => toggleChatToolMenu('chatMicMenuButton', 'chatMicMenu'));
+  $('#chatPhotoMenuButton').addEventListener('click', () => { $('#chatMediaMenu').classList.add('hidden'); $('#chatMediaButton').setAttribute('aria-expanded', 'false'); $('#chatMediaInput').click(); });
+  $('#chatVideoButton').addEventListener('click', () => { $('#chatMediaMenu').classList.add('hidden'); $('#chatMediaButton').setAttribute('aria-expanded', 'false'); $('#chatVideoInput').click(); });
   $('#chatVideoInput').addEventListener('change', chooseChatFiles);
   $('#chatMediaInput').addEventListener('change', chooseChatFiles);
   $('#chatMusicButton').addEventListener('click', () => $('#chatMusicInput').click());
