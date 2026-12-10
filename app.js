@@ -1470,6 +1470,11 @@
     renderMessages(cachedMessages);
     updateMessageSelectionToolbar();
   });
+  $('#messageScrollTopButton')?.addEventListener('click', () => {
+    const firstMessage = $('#chatThread')?.firstElementChild;
+    if (firstMessage) firstMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else $('#chatRoomView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('#messageSelectAll')?.addEventListener('change', event => {
     if (event.target.checked) {
       const person = knownConnections.find(c => c.connectionId === activeConnectionId);
