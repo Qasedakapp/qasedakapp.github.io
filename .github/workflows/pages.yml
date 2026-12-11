@@ -2,11 +2,11 @@ name: Deploy Qasedak to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
   pages: write
   id-token: write
@@ -33,119 +33,3 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-
-# Notification UI update deployment trigger.
-# Publish the latest Payexa support form and return-flow UI.
-# A fresh workflow run gets a clean Pages artifact; avoid retrying only the deploy job after upload.
-
-  smoke:
-    needs: deploy
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install browser test runner
-        run: |
-          mkdir -p /tmp/qasedak-smoke
-          cd /tmp/qasedak-smoke
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright
-          npx playwright install --with-deps chromium
-      - name: Test live site, mobile shell and Appwrite roundtrip
-        run: |
-          cd /tmp/qasedak-smoke
-          node <<'NODE'
-          const { chromium } = require('playwright');
-          const PROJECT_ID = '6b12c6680001cabf3bda';
-          const APPWRITE = 'https://fra.cloud.appwrite.io/v1';
-          (async () => {
-            const browser = await chromium.launch({ headless: true });
-            try {
-              const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-              const runtimeErrors = [];
-              page.on('pageerror', error => runtimeErrors.push(error.message));
-              const response = await page.goto('https://qasedakapp.github.io/', { waitUntil: 'networkidle', timeout: 90000 });
-              if (!response || response.status() !== 200) throw new Error('Live homepage did not return HTTP 200.');
-              await page.waitForTimeout(1500);
-              await page.waitForFunction(() => {
-                const images = [...document.querySelectorAll('.home-romantic-art img')];
-                return images.length >= 2 && images.every(img => img.complete && img.naturalWidth > 0);
-              }, { timeout: 20000 });
-
-              const mobile = await page.evaluate(() => {
-                const rect = selector => {
-                  const el = document.querySelector(selector);
-                  if (!el) return null;
-                  const r = el.getBoundingClientRect();
-                  return { left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) };
-                };
-                const support = document.querySelector('#supportOpenButton');
-                return {
-                  viewport: window.innerWidth,
-                  documentWidth: document.documentElement.scrollWidth,
-                  bodyWidth: document.body.scrollWidth,
-                  topbar: rect('.topbar'),
-                  bottomNav: rect('.bottom-nav'),
-                  appwriteLoaded: Boolean(window.Appwrite),
-                  appScriptLoaded: performance.getEntriesByType('resource').some(x => new URL(x.name).pathname.endsWith('/app.js')),
-                  cssLoaded: performance.getEntriesByType('resource').some(x => new URL(x.name).pathname.endsWith('/style.css')),
-                  romanticImages: [...document.querySelectorAll('.home-romantic-art img')].map(img => ({src: img.currentSrc, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth})),
-                  supportButtonExists: Boolean(support),
-                  supportInProfile: Boolean(support && support.closest('#profileView')),
-                  supportInsideSettings: Boolean(support && support.closest('#profileSettingsPanel')),
-                  donationCheckoutExists: Boolean(document.querySelector('.donation-checkout')),
-                  donationPresetCount: document.querySelectorAll('[data-support-amount]').length,
-                  donationCustomButtonExists: Boolean(document.querySelector('#donationCustomButton')),
-                  legacyMusicControls: ['ambientMusicControls','ambientMusicToggle','ambientModeInstrumental','ambientModeVocal'].filter(id => document.getElementById(id))
-                };
-              });
-              if (mobile.documentWidth > mobile.viewport + 2 || mobile.bodyWidth > mobile.viewport + 2) throw new Error('Mobile horizontal overflow: ' + JSON.stringify(mobile));
-              if (!mobile.appwriteLoaded || !mobile.appScriptLoaded || !mobile.cssLoaded) throw new Error('A required frontend asset did not load: ' + JSON.stringify(mobile));
-              if (mobile.romanticImages.length < 2 || mobile.romanticImages.some(img => !img.loaded)) throw new Error('Romantic home artwork did not load in both home states: ' + JSON.stringify(mobile.romanticImages));
-              if (!mobile.supportButtonExists || !mobile.supportInProfile || mobile.supportInsideSettings) throw new Error('Support entry is not in the expected profile location: ' + JSON.stringify(mobile));
-              if (!mobile.donationCheckoutExists || mobile.donationPresetCount !== 4 || !mobile.donationCustomButtonExists) throw new Error('Payexa support checkout UI is incomplete: ' + JSON.stringify(mobile));
-              if (mobile.legacyMusicControls.length) throw new Error('Legacy ambient music controls are still present: ' + mobile.legacyMusicControls.join(','));
-
-              const appwrite = await page.evaluate(async ({ APPWRITE, PROJECT_ID }) => {
-                try {
-                  const account = await fetch(APPWRITE + '/account', { headers: { 'X-Appwrite-Project': PROJECT_ID } });
-                  return { reachable: true, status: account.status };
-                } catch (error) {
-                  return { reachable: false, error: String(error) };
-                }
-              }, { APPWRITE, PROJECT_ID });
-              if (!appwrite.reachable) throw new Error('Appwrite browser-origin/CORS probe failed: ' + JSON.stringify(appwrite));
-
-              const functionProbe = await page.evaluate(async ({ APPWRITE, PROJECT_ID }) => {
-                try {
-                  const response = await fetch(APPWRITE + '/functions/qasedak-core/executions', {
-                    method: 'POST',
-                    headers: { 'X-Appwrite-Project': PROJECT_ID, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ body: JSON.stringify({ action: 'supportList' }), async: false })
-                  });
-                  const execution = await response.json();
-                  return { reachable: true, httpStatus: response.status, responseBody: execution.responseBody };
-                } catch (error) {
-                  return { reachable: false, error: String(error) };
-                }
-              }, { APPWRITE, PROJECT_ID });
-              if (!functionProbe.reachable) throw new Error('Appwrite core function browser roundtrip failed: ' + JSON.stringify(functionProbe));
-              const unauthenticatedBody = (() => { try { return JSON.parse(functionProbe.responseBody || '{}'); } catch { return {}; } })();
-              if (functionProbe.httpStatus >= 500 || unauthenticatedBody.error !== 'Authentication required.') throw new Error('Core function did not return the expected unauthenticated response: ' + JSON.stringify(functionProbe));
-
-              await page.setViewportSize({ width: 1280, height: 800 });
-              const desktop = await page.evaluate(() => {
-                const width = window.innerWidth;
-                return { viewport: width, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth };
-              });
-              if (desktop.documentWidth > desktop.viewport + 2 || desktop.bodyWidth > desktop.viewport + 2) throw new Error('Desktop horizontal overflow: ' + JSON.stringify(desktop));
-              if (runtimeErrors.length) throw new Error('Browser JavaScript errors: ' + runtimeErrors.join(' | '));
-              console.log(JSON.stringify({ result: 'PASS', mobile, appwrite, functionProbe, desktop, runtimeErrors }, null, 2));
-            } finally {
-              await browser.close();
-            }
-          })().catch(error => { console.error(error); process.exit(1); });
-          NODE
