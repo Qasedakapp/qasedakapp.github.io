@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v61-romantic-home-cachefix';
+const CACHE = 'qasedak-v62-romantic-svg';
 const FILES = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const FILES = [
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
-  './qasedak-home-romantic.webp'
+  './qasedak-home-romantic.svg'
 ];
 
 self.addEventListener('install', event => {
