@@ -1,4 +1,4 @@
-const CACHE = 'qasedak-v60-romantic-home';
+const CACHE = 'qasedak-v61-romantic-home-cachefix';
 const FILES = [
   './',
   './index.html',
