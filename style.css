@@ -883,3 +883,8 @@ img, video, canvas, iframe { max-width:100%; }
 .home-romantic-art{width:100%;max-width:1000px;margin:28px auto 34px;border:1px solid #d8c58b66;border-radius:26px;overflow:hidden;box-shadow:0 18px 55px #0006;background:#251d36;}
 .home-romantic-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
 @media(max-width:620px){.home-romantic-art{width:calc(100% + 24px);margin:24px -12px 30px;border-radius:18px}.home-romantic-art img{aspect-ratio:4/3;object-fit:cover}}
+
+
+/* Ensure the home artwork remains visible in both web and installed PWA layouts. */
+#homeView.active .hero .home-romantic-art{display:block!important;position:relative;visibility:visible;opacity:1;width:100%;max-width:1000px;min-height:120px;margin:28px auto 34px;z-index:1;}
+#homeView.active .hero .home-romantic-art img{display:block!important;visibility:visible;opacity:1;width:100%;height:auto;min-height:120px;object-fit:cover;}
