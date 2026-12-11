@@ -86,8 +86,9 @@ jobs:
                   topbar: rect('.topbar'),
                   bottomNav: rect('.bottom-nav'),
                   appwriteLoaded: Boolean(window.Appwrite),
-                  appScriptLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/app.js?v=20261209-15')),
-                  cssLoaded: performance.getEntriesByType('resource').some(x => x.name.includes('/style.css?v=20261209-17')),
+                  appScriptLoaded: performance.getEntriesByType('resource').some(x => new URL(x.name).pathname.endsWith('/app.js')),
+                  cssLoaded: performance.getEntriesByType('resource').some(x => new URL(x.name).pathname.endsWith('/style.css')),
+        romanticImages: [...document.querySelectorAll('.home-romantic-art img')].map(img => ({src: img.currentSrc, loaded: img.complete && img.naturalWidth > 0, naturalWidth: img.naturalWidth})),
                   supportButtonExists: Boolean(support),
                   supportInProfile: Boolean(support && support.closest('#profileView')),
                   supportInsideSettings: Boolean(support && support.closest('#profileSettingsPanel')),
@@ -99,6 +100,7 @@ jobs:
               });
               if (mobile.documentWidth > mobile.viewport + 2 || mobile.bodyWidth > mobile.viewport + 2) throw new Error('Mobile horizontal overflow: ' + JSON.stringify(mobile));
               if (!mobile.appwriteLoaded || !mobile.appScriptLoaded || !mobile.cssLoaded) throw new Error('A required frontend asset did not load: ' + JSON.stringify(mobile));
+    if (mobile.romanticImages.length < 2 || mobile.romanticImages.some(img => !img.loaded)) throw new Error('Romantic home artwork did not load in both home states: ' + JSON.stringify(mobile.romanticImages));
               if (!mobile.supportButtonExists || !mobile.supportInProfile || mobile.supportInsideSettings) throw new Error('Support entry is not in the expected profile location: ' + JSON.stringify(mobile));
               if (!mobile.donationCheckoutExists || mobile.donationPresetCount !== 4 || !mobile.donationCustomButtonExists) throw new Error('Payexa support checkout UI is incomplete: ' + JSON.stringify(mobile));
               if (mobile.legacyMusicControls.length) throw new Error('Legacy ambient music controls are still present: ' + mobile.legacyMusicControls.join(','));
